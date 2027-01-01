@@ -429,7 +429,7 @@
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span class="badge-primary text-xs font-medium px-2 py-0.5 rounded-md">TW-DRGs 4.0</span>
             <span class="badge-neutral text-xs px-2 py-0.5 rounded-md">AI 輔助疾分編碼決策系統</span>
-            <span id="dataStatusBadge" class="badge-success text-xs px-2 py-0.5 rounded-md tabular-nums">已載入 5 個申報月份</span>
+            <span id="dataStatusBadge" class="badge-success text-xs px-2 py-0.5 rounded-md tabular-nums">全新空白・請匯入 Excel</span>
           </div>
           <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground,#0f172a)]">
             AI 輔助編碼 × TW-DRGs 醫院財務決策報表 BI 儀表板
@@ -575,6 +575,28 @@
 
     <!-- TAB 1: OVERVIEW -->
     <main id="panel-overview" class="space-y-4">
+      <!-- Clean Empty-State Onboarding Banner (auto-hides once Excel data is imported) -->
+      <section id="emptyStateBanner" class="surface-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-2 border-dashed border-[var(--primary,#2563eb)]">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-primary text-xs font-medium px-2 py-0.5 rounded-md">全新空白儀表板</span>
+            <span class="text-xs text-[var(--muted-foreground,#475569)]">所有範例月份已清空，等待匯入您的醫院申報資料</span>
+          </div>
+          <h2 class="text-base font-bold text-[var(--foreground,#0f172a)]">請匯入您的整份 Excel 報表（.xlsx／.xls）開始分析</h2>
+          <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">
+            系統將自動讀取多工作表、民國年月（如 115/11）、科別、主治醫師與 27 項醫院健保欄位，即時運算 CMI、住院日差異、17 項費用拆解與盈虧分析說明；所有資料僅存於您本機瀏覽器。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btnEmptyOpenImport" type="button" class="btn-primary text-xs sm:text-sm font-medium px-4 py-2 rounded-lg cursor-pointer">
+            立即匯入整份 Excel 報表
+          </button>
+          <button id="btnEmptyAddCase" type="button" class="btn-secondary text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg cursor-pointer">
+            手動新增個案
+          </button>
+        </div>
+      </section>
+
       <!-- KPI Cards Grid -->
       <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5" aria-label="核心績效指標">
         <!-- KPI 1: CMI -->
@@ -1152,11 +1174,11 @@
         <button id="btnCloseImportModal" type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer">關閉</button>
       </div>
 
-      <!-- Quick Simulation & Template Row -->
+      <!-- Quick Template Row -->
       <div class="surface-subtle rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="text-xs">
-          <div class="font-semibold text-[var(--foreground,#0f172a)]">下載標準 Excel／CSV 範本或快速模擬新月份</div>
-          <p class="text-[var(--muted-foreground,#475569)] mt-0.5">範本含主治醫師、RW／GMLOS、17 項健保費用、疾分品質、覆核點數與盈虧分析說明，編輯完存檔即可拖回匯入。</p>
+          <div class="font-semibold text-[var(--foreground,#0f172a)]">下載標準 Excel／CSV 範本（可直接拖回匯入）</div>
+          <p class="text-[var(--muted-foreground,#475569)] mt-0.5">範本含主治醫師、RW／GMLOS、17 項健保費用、疾分品質、覆核點數與盈虧分析說明；也支援直接匯入您醫院原有的 27 欄報表。</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button id="btnDownloadXlsxTemplate" type="button" class="btn-secondary text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">
@@ -1164,9 +1186,6 @@
           </button>
           <button id="btnDownloadTemplate" type="button" class="btn-secondary text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">
             下載 CSV 範本
-          </button>
-          <button id="btnSimulateNextMonth" type="button" class="btn-primary text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">
-            一鍵模擬匯入新月份
           </button>
         </div>
       </div>
@@ -1235,12 +1254,12 @@
         </div>
       </div>
 
-      <!-- Manage Stored Months & Reset -->
+      <!-- Manage Stored Months & Clear All -->
       <div class="pt-3 border-t border-[var(--card-border,#e2e8f0)] flex flex-wrap items-center justify-between gap-2 text-xs">
         <div id="storedMonthsList" class="flex flex-wrap items-center gap-1.5 text-[var(--muted-foreground,#475569)]"></div>
         <div class="flex items-center gap-3">
           <button id="btnExportJsonBackup" type="button" class="text-[var(--link,#2563eb)] hover:underline cursor-pointer">匯出 JSON 備份</button>
-          <button id="btnResetDemoData" type="button" class="text-[var(--error,#dc2626)] hover:underline cursor-pointer">還原預設示範資料</button>
+          <button id="btnResetDemoData" type="button" class="text-[var(--error,#dc2626)] hover:underline cursor-pointer">清空全部資料</button>
         </div>
       </div>
     </div>
@@ -1423,7 +1442,7 @@
         { key: 'infantFee', label: '嬰兒費' }
       ];
 
-      const STORAGE_KEY = 'tw_drg_ai_bi_records_v2';
+      const STORAGE_KEY = 'tw_drg_ai_bi_clean_v3';
 
       const DEPT_PHYSICIANS = {
         '心臟內科': ['林志明 醫師', '陳怡君 醫師'],
@@ -1747,7 +1766,7 @@
 
       const IDB_NAME = 'tw_drg_ai_bi_db_v1';
       const IDB_STORE = 'datasets';
-      const IDB_KEY = 'records_v1';
+      const IDB_KEY = 'records_clean_v3';
 
       function openBiDb() {
         return new Promise((resolve, reject) => {
@@ -1792,7 +1811,7 @@
             req.onerror = () => reject(req.error);
           });
           db.close();
-          if (result && Array.isArray(result.records) && result.records.length > 0) {
+          if (result && Array.isArray(result.records)) {
             return result.records;
           }
         } catch (e) {
@@ -1803,10 +1822,12 @@
 
       function loadRecords() {
         try {
+          // Clean up any legacy demo-data key so old sample months never linger
+          localStorage.removeItem('tw_drg_ai_bi_records_v2');
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
+            if (Array.isArray(parsed)) {
               state.records = parsed.map(normalizeRecord);
               return;
             }
@@ -1814,14 +1835,12 @@
         } catch (e) {
           console.warn('LocalStorage load skipped:', e);
         }
-        state.records = buildDefaultDataset();
-        saveRecords();
+        state.records = [];
       }
 
       async function hydrateRecordsFromIdb() {
         const idbRecs = await idbLoadRecords();
         if (idbRecs && idbRecs.length > 0) {
-          // Only overwrite if IDB holds a different dataset (e.g. large Excel workbook exceeding localStorage)
           const sameLen = idbRecs.length === state.records.length;
           const sameFirst = sameLen && idbRecs[0] && state.records[0] && idbRecs[0].id === state.records[0].id && idbRecs[idbRecs.length - 1].id === state.records[state.records.length - 1].id;
           if (!sameFirst) {
@@ -2260,7 +2279,9 @@
         const months = Array.from(new Set(state.records.map(r => r.month))).sort();
         const depts = Array.from(new Set(state.records.map(r => r.dept))).sort();
 
-        document.getElementById('dataStatusBadge').textContent = `已載入 ${months.length} 個申報月份・${state.records.length.toLocaleString('zh-TW')} 件`;
+        document.getElementById('dataStatusBadge').textContent = state.records.length === 0
+          ? '全新空白・請匯入 Excel'
+          : `已載入 ${months.length} 個申報月份・${state.records.length.toLocaleString('zh-TW')} 件`;
 
         const fillSelect = (el, items, allLabel, currentVal, labelFn) => {
           el.innerHTML = `<option value="ALL">${allLabel}</option>` +
@@ -2279,13 +2300,29 @@
         syncDeptSelectDisplay();
         syncPhysicianDropdown();
 
-        // Update stored months badges in Import modal
+        // Update stored months badges in Import modal (with one-click per-month delete)
         const storedEl = document.getElementById('storedMonthsList');
         if (storedEl) {
-          storedEl.innerHTML = '<span>現有月份：</span>' + months.map(m => {
-            const cnt = state.records.filter(r => r.month === m).length;
-            return `<span class="badge-neutral px-2 py-0.5 rounded tabular-nums">${escapeHtml(fmtMonthRoc(m))} (${cnt})</span>`;
-          }).join('');
+          if (months.length === 0) {
+            storedEl.innerHTML = '<span>目前狀態：</span><span class="badge-neutral px-2 py-0.5 rounded">尚無已匯入月份（全新空白）</span>';
+          } else {
+            storedEl.innerHTML = '<span>已匯入月份（點 × 可刪除該月）：</span>' + months.map(m => {
+              const cnt = state.records.filter(r => r.month === m).length;
+              return `<span class="badge-neutral inline-flex items-center gap-1 px-2 py-0.5 rounded tabular-nums">${escapeHtml(fmtMonthRoc(m))} (${cnt})<button type="button" data-del-month="${escapeHtml(m)}" title="刪除 ${escapeHtml(fmtMonthRoc(m))} 全部資料" class="text-[var(--error,#dc2626)] font-bold cursor-pointer ml-1">×</button></span>`;
+            }).join('');
+            storedEl.querySelectorAll('button[data-del-month]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const targetM = btn.dataset.delMonth;
+                state.records = state.records.filter(r => r.month !== targetM);
+                if (state.filters.month === targetM) state.filters.month = 'ALL';
+                saveRecords();
+                syncFilterOptions();
+                state.page = 1;
+                renderAll();
+                showToast(`已刪除 ${fmtMonthRoc(targetM)} 月份資料。`, 'warning');
+              });
+            });
+          }
         }
       }
 
@@ -2293,6 +2330,9 @@
       // 6. RENDER OVERVIEW KPIs & CHARTS
       // =========================================================================
       function renderAll() {
+        const emptyBanner = document.getElementById('emptyStateBanner');
+        if (emptyBanner) emptyBanner.classList.toggle('hidden', state.records.length > 0);
+
         const filtered = getFilteredRecords();
         document.getElementById('filteredCountLabel').textContent = filtered.length.toLocaleString('zh-TW');
         document.getElementById('totalCountLabel').textContent = state.records.length.toLocaleString('zh-TW');
@@ -5378,7 +5418,6 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
         const openImportModal = () => {
           const nextM = getNextMonthString();
           document.getElementById('importDefaultMonth').value = nextM;
-          document.getElementById('btnSimulateNextMonth').textContent = `一鍵模擬匯入 ${nextM} 月份`;
           document.getElementById('importPreviewBox').classList.add('hidden');
           document.getElementById('importSheetRow').classList.add('hidden');
           const loadingHint = document.getElementById('importLoadingHint');
@@ -5577,21 +5616,19 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
           showToast('已下載標準 CSV 匯入範本（含主治醫師、盈虧分析說明與 17 項健保費用欄位）。');
         });
 
-        // Simulate importing next month
-        document.getElementById('btnSimulateNextMonth').addEventListener('click', () => {
-          const nextM = getNextMonthString();
-          const monthCount = new Set(state.records.map(r => r.month)).size;
-          const generated = generateMonthRecords(nextM, monthCount, 204800 + monthCount * 6131);
-          commitImport(generated);
-        });
+        // Empty-state quick action buttons
+        const btnEmptyOpenImport = document.getElementById('btnEmptyOpenImport');
+        if (btnEmptyOpenImport) btnEmptyOpenImport.addEventListener('click', openImportModal);
+        const btnEmptyAddCase = document.getElementById('btnEmptyAddCase');
+        if (btnEmptyAddCase) btnEmptyAddCase.addEventListener('click', () => openCaseFormModal(null));
 
-        // JSON backup & Demo reset
+        // JSON backup & Clear All Data
         document.getElementById('btnExportJsonBackup').addEventListener('click', () => {
           triggerDownload(JSON.stringify(state.records, null, 2), 'TW-DRGs_完整資料備份.json', 'application/json');
           showToast('已匯出完整 JSON 備份檔。');
         });
         document.getElementById('btnResetDemoData').addEventListener('click', () => {
-          state.records = buildDefaultDataset();
+          state.records = [];
           saveRecords();
           state.filters.month = 'ALL';
           state.filters.dept = 'ALL';
@@ -5607,7 +5644,7 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
           document.getElementById('importModalBackdrop').classList.add('hidden');
           state.page = 1;
           renderAll();
-          showToast('已還原為預設 5 個月示範資料（2026-08 ~ 2026-12）。');
+          showToast('已清空全部申報資料，恢復為全新空白儀表板。');
         });
 
         // Escape key closes drawer/modals/dropdown
