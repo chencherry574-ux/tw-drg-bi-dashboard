@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI 輔助編碼 × TW-DRGs 醫院財務決策報表 BI 儀表板</title>
-  <meta name="description" content="針對臺灣醫院設計的 AI 輔助編碼與 TW-DRGs 財務決策 BI 儀表板，提供申報月份匯入、CMI 與住院日差異計算、17 項健保費用拆解、疾分品質審查與覆核前後點數分析。" />
+  <meta name="description" content="針對臺灣醫院設計的 AI 輔助編碼與 TW-DRGs 財務決策 BI 儀表板，提供申報月份匯入、CMI 與住院日差異計算、醫療費用總額與逐案盈虧分析、疾分品質審查與覆核前後點數分析。" />
   <style>
 
     /* === 100% Standalone Offline CSS Engine (Zero External CDN Required) === */
@@ -435,7 +435,7 @@
             AI 輔助編碼 × TW-DRGs 醫院財務決策報表 BI 儀表板
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] mt-1">
-            整合申報月份匯入、健保權重（RW）與幾何平均住院日（GMLOS）自動計算 CMI／住院日差異、17 項健保費用拆解、疾分審查品質與覆核前後點數效益。
+            整合申報月份匯入、健保權重（RW）與幾何平均住院日（GMLOS）自動計算 CMI／住院日差異、醫療費用總額、疾分審查品質與覆核前後點數效益。
           </p>
         </div>
 
@@ -562,9 +562,6 @@
       <button id="tab-overview" role="tab" aria-selected="true" data-tab="overview" type="button" class="tab-btn border-b-2 px-4 py-2.5 text-sm cursor-pointer">
         營運與財務決策總覽
       </button>
-      <button id="tab-costs" role="tab" aria-selected="false" data-tab="costs" type="button" class="tab-btn border-b-2 px-4 py-2.5 text-sm cursor-pointer">
-        17 項健保費用拆解
-      </button>
       <button id="tab-quality" role="tab" aria-selected="false" data-tab="quality" type="button" class="tab-btn border-b-2 px-4 py-2.5 text-sm cursor-pointer">
         疾病分類審查與品質監控
       </button>
@@ -584,7 +581,7 @@
           </div>
           <h2 class="text-base font-bold text-[var(--foreground,#0f172a)]">請匯入您的整份 Excel 報表（.xlsx／.xls）開始分析</h2>
           <p class="text-xs text-[var(--muted-foreground,#475569)] leading-relaxed">
-            系統將自動讀取多工作表、民國年月（如 115/11）、科別、主治醫師與 27 項醫院健保欄位，即時運算 CMI、住院日差異、17 項費用拆解與盈虧分析說明；所有資料僅存於您本機瀏覽器。
+            系統將自動讀取多工作表、民國年月（如 115/11）、科別、主治醫師與 27 項醫院健保欄位，即時運算 CMI、住院日差異、醫療費用總額與逐案盈虧分析說明；所有資料僅存於您本機瀏覽器。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -653,11 +650,11 @@
           </div>
         </article>
 
-        <!-- KPI 4: Post-Audit Points vs 17-Item Actual Cost -->
+        <!-- KPI 4: Post-Audit Points vs Total Medical Cost -->
         <article class="surface-card rounded-xl p-4 flex flex-col justify-between">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <p class="text-xs text-[var(--muted-foreground,#475569)] font-medium">覆核後總點數 vs 17 項實際總費用</p>
+              <p class="text-xs text-[var(--muted-foreground,#475569)] font-medium">覆核後總點數 vs 醫療費用總額</p>
               <div class="mt-1.5 flex items-baseline gap-2">
                 <span id="kpiPointsAfter" class="text-2xl font-bold tabular-nums">0</span>
                 <span class="text-xs text-[var(--muted-foreground,#475569)]">點</span>
@@ -666,7 +663,7 @@
             <span id="kpiMarginBadge" class="badge-success text-xs px-2 py-0.5 rounded-md shrink-0 tabular-nums">結餘率 0%</span>
           </div>
           <div class="mt-3 pt-2.5 border-t border-[var(--card-border,#e2e8f0)] flex items-center justify-between text-xs text-[var(--muted-foreground,#475569)]">
-            <span>17 項費用：<strong id="kpiTotalCost17" class="text-[var(--foreground,#0f172a)] tabular-nums">0</strong></span>
+            <span>醫療費用總額：<strong id="kpiTotalCost17" class="text-[var(--foreground,#0f172a)] tabular-nums">0</strong></span>
             <span>DRG 結餘：<strong id="kpiNetMargin" class="text-[var(--foreground,#0f172a)] tabular-nums">0</strong></span>
           </div>
         </article>
@@ -765,12 +762,11 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-semibold">財務盈虧分析說明與異常重點</h2>
-            <p class="text-xs text-[var(--muted-foreground,#475569)]">依據目前篩選範圍（月份／科別／主治醫師），自動歸納盈虧主因、17 項費用熱點與 AI 覆核挽回效益</p>
+            <p class="text-xs text-[var(--muted-foreground,#475569)]">依據目前篩選範圍（月份／科別／主治醫師），自動歸納盈虧主因、醫療費用總額與 AI 覆核挽回效益，並依序逐案檢討</p>
           </div>
           <span id="overviewProfitLossBadge" class="badge-success text-xs px-2.5 py-0.5 rounded-md tabular-nums">計算中</span>
         </div>
         <p id="overviewProfitLossNarrative" class="text-xs sm:text-sm text-[var(--foreground,#0f172a)] leading-relaxed surface-subtle rounded-lg p-3"></p>
-        <div id="overviewCostFallbackNotice" class="hidden surface-subtle rounded-lg px-3 py-2"></div>
         <div id="overviewProfitLossHighlights" class="space-y-2.5"></div>
       </section>
 
@@ -841,7 +837,7 @@
                 <th class="py-2.5 px-3 font-medium text-right">覆核前點數</th>
                 <th class="py-2.5 px-3 font-medium text-right">覆核後點數</th>
                 <th class="py-2.5 px-3 font-medium text-right">覆核淨增</th>
-                <th class="py-2.5 px-3 font-medium text-right">17 項實際費用</th>
+                <th class="py-2.5 px-3 font-medium text-right">醫療費用總額</th>
                 <th class="py-2.5 px-3 font-medium text-right">DRG 淨結餘</th>
               </tr>
             </thead>
@@ -851,71 +847,7 @@
       </section>
     </main>
 
-    <!-- TAB 2: 17-ITEM NHI COST BREAKDOWN -->
-    <section id="panel-costs" class="hidden space-y-4">
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
-        <!-- 17-item horizontal bar chart -->
-        <div class="surface-card rounded-xl p-4 xl:col-span-7">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <h2 class="text-sm sm:text-base font-semibold">17 項健保住院費用拆解排行</h2>
-              <p class="text-xs text-[var(--muted-foreground,#475569)]">依健保申報住院費用 17 大項目統計總額與佔比</p>
-            </div>
-            <div class="text-xs text-[var(--muted-foreground,#475569)] tabular-nums">
-              17 項合計：<strong id="costTabTotalLabel" class="text-[var(--foreground,#0f172a)]">0</strong> 點
-            </div>
-          </div>
-          <div id="cost17BarChart" class="space-y-2.5"></div>
-        </div>
-
-        <!-- Profit vs Loss Cost Structure Comparison -->
-        <div class="surface-card rounded-xl p-4 xl:col-span-5 flex flex-col">
-          <div class="mb-3">
-            <h2 class="text-sm sm:text-base font-semibold">盈餘案件 vs 虧損案件：高耗用費用對比（件均）</h2>
-            <p class="text-xs text-[var(--muted-foreground,#475569)]">拆解造成 DRG 超支虧損的前 8 大費用主因（點數／件）</p>
-          </div>
-          <div id="costProfitLossChart" class="w-full overflow-x-auto flex-1 min-h-[340px]"></div>
-          <div class="mt-2 flex items-center gap-4 text-xs text-[var(--muted-foreground,#475569)]">
-            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background: var(--success,#16a34a);"></span>結餘盈餘組件均</span>
-            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background: var(--error,#dc2626);"></span>超支虧損組件均</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Full 17-Item Table -->
-      <div class="surface-card rounded-xl p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div>
-            <h2 class="text-sm sm:text-base font-semibold">17 項健保費用完整明細彙總表</h2>
-            <p class="text-xs text-[var(--muted-foreground,#475569)]">完整列出 17 項健保住院費用之總額、件均、佔比與虧損／盈餘差距</p>
-          </div>
-          <select id="costSortSelect" class="input-field rounded-lg px-2.5 py-1.5 text-xs">
-            <option value="totalDesc">依總費用由高到低</option>
-            <option value="indexAsc">依健保 17 項標準順序</option>
-            <option value="lossGapDesc">依虧損組超支差距排序</option>
-          </select>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b border-[var(--border,#cbd5e1)] text-[var(--muted-foreground,#475569)] text-xs">
-                <th class="py-2.5 px-3 font-medium w-14">項次</th>
-                <th class="py-2.5 px-3 font-medium">健保費用項目</th>
-                <th class="py-2.5 px-3 font-medium text-right">總費用（點）</th>
-                <th class="py-2.5 px-3 font-medium text-right">佔比</th>
-                <th class="py-2.5 px-3 font-medium text-right">全體件均</th>
-                <th class="py-2.5 px-3 font-medium text-right">盈餘組件均</th>
-                <th class="py-2.5 px-3 font-medium text-right">虧損組件均</th>
-                <th class="py-2.5 px-3 font-medium text-right">虧損組差距</th>
-              </tr>
-            </thead>
-            <tbody id="cost17TableBody" class="divide-y divide-[var(--card-border,#e2e8f0)] tabular-nums"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: CODING AUDIT & QUALITY MONITORING -->
+    <!-- TAB 2: CODING AUDIT & QUALITY MONITORING -->
     <section id="panel-quality" class="hidden space-y-4">
       <!-- Quality KPI Row -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -1016,7 +948,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
             <h2 class="text-sm sm:text-base font-semibold">TW-DRGs 個案明細與覆核台帳</h2>
-            <p class="text-xs text-[var(--muted-foreground,#475569)]">點一下任意個案列即可開啟右側詳情，檢視 17 項健保費用拆解或進行編輯</p>
+            <p class="text-xs text-[var(--muted-foreground,#475569)]">點一下任意個案列即可開啟右側詳情，檢視完整財務明細或進行編輯</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <label for="caseSortSelect" class="text-xs text-[var(--muted-foreground,#475569)]">排序：</label>
@@ -1046,7 +978,7 @@
                 <th class="py-2.5 px-2.5 font-medium text-center">CC／MCC</th>
                 <th class="py-2.5 px-2.5 font-medium text-center">POA</th>
                 <th class="py-2.5 px-2.5 font-medium text-center">14天再住院</th>
-                <th class="py-2.5 px-2.5 font-medium text-right">17項費用</th>
+                <th class="py-2.5 px-2.5 font-medium text-right">醫療費用總額</th>
                 <th class="py-2.5 px-2.5 font-medium text-right">覆核前點數</th>
                 <th class="py-2.5 px-2.5 font-medium text-right">覆核後點數</th>
                 <th class="py-2.5 px-2.5 font-medium text-right">覆核差異</th>
@@ -1147,15 +1079,6 @@
         </div>
       </div>
 
-      <!-- Drawer 17-Item Cost Breakdown -->
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h4 class="text-sm font-semibold">17 項健保費用拆解明細</h4>
-          <span id="drawerCost17Total" class="text-xs font-semibold tabular-nums">總計：0 點</span>
-        </div>
-        <div id="drawerCostList" class="space-y-2 text-xs"></div>
-      </div>
-
       <!-- Drawer Actions -->
       <div class="pt-3 border-t border-[var(--card-border,#e2e8f0)] flex items-center justify-between gap-2">
         <button id="btnDeleteCase" type="button" class="text-xs text-[var(--error,#dc2626)] hover:underline cursor-pointer">刪除此個案</button>
@@ -1170,7 +1093,7 @@
       <div class="flex items-start justify-between gap-3 border-b border-[var(--card-border,#e2e8f0)] pb-3">
         <div>
           <h3 class="text-base sm:text-lg font-bold">每月申報資料匯入中心（支援 Excel／CSV／JSON）</h3>
-          <p class="text-xs text-[var(--muted-foreground,#475569)] mt-0.5">可直接上傳 Microsoft Excel（.xlsx／.xls）或 CSV／JSON，自動辨識多工作表、Excel 日期與民國年月，即時重算 CMI、住院日差異、17 項費用與盈虧分析說明。</p>
+          <p class="text-xs text-[var(--muted-foreground,#475569)] mt-0.5">可直接上傳 Microsoft Excel（.xlsx／.xls）或 CSV／JSON，自動辨識多工作表、Excel 日期與民國年月，即時重算 CMI、住院日差異、醫療費用總額與盈虧分析說明。</p>
         </div>
         <button id="btnCloseImportModal" type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer">關閉</button>
       </div>
@@ -1179,7 +1102,7 @@
       <div class="surface-subtle rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="text-xs">
           <div class="font-semibold text-[var(--foreground,#0f172a)]">下載標準 Excel／CSV 範本（可直接拖回匯入）</div>
-          <p class="text-[var(--muted-foreground,#475569)] mt-0.5">範本含主治醫師、RW／GMLOS、17 項健保費用、疾分品質、覆核點數與盈虧分析說明；也支援直接匯入您醫院原有的 27 欄報表。</p>
+          <p class="text-[var(--muted-foreground,#475569)] mt-0.5">範本含主治醫師、RW／GMLOS、實際支付點數、醫療費用總額、總申報費用、總差額、DRG 支付定額與盈虧分析說明；也支援直接匯入您醫院原有的 27 欄報表。</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button id="btnDownloadXlsxTemplate" type="button" class="btn-secondary text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">
@@ -1216,7 +1139,7 @@
           </svg>
           <span>選擇整份 Excel 檔案（.xlsx／.xls）或直接拖放到此區</span>
         </div>
-        <p class="text-xs text-[var(--muted-foreground,#475569)]">支援<strong>整份 Excel 多工作表自動合併匯入</strong>（.xlsx、Excel 97-2003 二進位 .xls、HIS .xls、CSV），若含多個月份表或 17 項費用表將自動串接；已內建對應「月份、DRG碼、DRG費用名稱、主治醫師、支付點數、實際支付點數、醫療費用總額、平均／個案住院天數、權重、差額註記」等 27 項醫院欄位</p>
+        <p class="text-xs text-[var(--muted-foreground,#475569)]">支援<strong>整份 Excel 多工作表自動合併匯入</strong>（.xlsx、Excel 97-2003 二進位 .xls、HIS .xls、CSV）；已內建對應「月份、DRG碼、DRG費用名稱、主治醫師、支付點數、實際支付點數、醫療費用總額、總申報費用、總差額、DRG支付定額、平均／個案住院天數、權重、差額註記」等 27 項醫院欄位</p>
       </label>
 
       <!-- Loading Indicator while parsing large Excel workbooks -->
@@ -1272,7 +1195,7 @@
       <div class="flex items-start justify-between gap-3 border-b border-[var(--card-border,#e2e8f0)] pb-3">
         <div>
           <h3 id="caseFormTitle" class="text-base sm:text-lg font-bold">新增 TW-DRGs 個案資料</h3>
-          <p class="text-xs text-[var(--muted-foreground,#475569)]">輸入 DRG 權重、住院日、審查品質、覆核前後點數與 17 項健保費用，系統即時自動計算所有衍生指標。</p>
+          <p class="text-xs text-[var(--muted-foreground,#475569)]">輸入 DRG 權重、住院日、審查品質、覆核前後點數與醫療費用總額，系統即時自動計算所有衍生指標。</p>
         </div>
         <button id="btnCloseCaseForm" type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer">取消</button>
       </div>
@@ -1397,13 +1320,23 @@
         </div>
       </div>
 
-      <!-- 17-Item Cost Inputs -->
+      <!-- Core Financial Cost & Fixed Payment Inputs -->
       <div class="pt-2 border-t border-[var(--card-border,#e2e8f0)] space-y-2">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-sm">3. 費用拆解（17 項健保住院費用，單位：點）</span>
-          <span id="formCost17LiveSum" class="badge-primary px-2 py-0.5 rounded-md tabular-nums font-semibold">合計：0 點</span>
+        <div class="font-semibold text-sm">3. 醫療費用總額與 DRG 定額欄位（單位：點）</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div>
+            <label for="fReportedTotalCost" class="block text-[var(--muted-foreground,#475569)] mb-1">醫療費用總額</label>
+            <input id="fReportedTotalCost" type="number" min="0" step="1" value="92000" required class="input-field rounded-lg px-2.5 py-1.5 w-full tabular-nums" />
+          </div>
+          <div>
+            <label for="fTotalClaimedCost" class="block text-[var(--muted-foreground,#475569)] mb-1">總申報費用</label>
+            <input id="fTotalClaimedCost" type="number" min="0" step="1" value="98000" class="input-field rounded-lg px-2.5 py-1.5 w-full tabular-nums" />
+          </div>
+          <div>
+            <label for="fDrgFixedPayment" class="block text-[var(--muted-foreground,#475569)] mb-1">DRG 支付定額</label>
+            <input id="fDrgFixedPayment" type="number" min="0" step="1" value="115000" class="input-field rounded-lg px-2.5 py-1.5 w-full tabular-nums" />
+          </div>
         </div>
-        <div id="formCost17Grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-xs"></div>
       </div>
 
       <div class="pt-3 border-t border-[var(--card-border,#e2e8f0)] flex items-center justify-between gap-2">
@@ -2344,7 +2277,6 @@
         renderQuadrantChart(filtered);
         renderProfitLossSummary(filtered);
         renderDeptSummaryTable(filtered);
-        renderCost17Tab(filtered);
         renderQualityTab(filtered);
         renderCasesTable(filtered);
       }
@@ -2353,7 +2285,6 @@
         const summaryEl = document.getElementById('overviewProfitLossNarrative');
         const badgeEl = document.getElementById('overviewProfitLossBadge');
         const highlightsEl = document.getElementById('overviewProfitLossHighlights');
-        const fallbackNoticeEl = document.getElementById('overviewCostFallbackNotice');
         if (!summaryEl || !highlightsEl) return;
 
         if (list.length === 0) {
@@ -2363,7 +2294,6 @@
           }
           summaryEl.textContent = '目前篩選條件下尚無符合個案，無法產生財務盈虧分析說明。';
           highlightsEl.innerHTML = '';
-          if (fallbackNoticeEl) fallbackNoticeEl.classList.add('hidden');
           return;
         }
 
@@ -2371,28 +2301,17 @@
         const lossCases = list.filter(r => getNetMargin(r) < 0);
         const totalAfter = list.reduce((s, r) => s + r.pointsAfter, 0);
         const totalBefore = list.reduce((s, r) => s + r.pointsBefore, 0);
-        const totalCost17 = list.reduce((s, r) => s + getCost17Total(r), 0);
-        const netMargin = totalAfter - totalCost17;
+        const totalCostAll = list.reduce((s, r) => s + getCost17Total(r), 0);
+        const netMargin = totalAfter - totalCostAll;
         const marginPct = totalAfter > 0 ? (netMargin / totalAfter) * 100 : 0;
         const auditGain = totalAfter - totalBefore;
         const turnedProfitCnt = list.filter(r => (r.pointsBefore - getCost17Total(r)) < 0 && getNetMargin(r) >= 0).length;
 
-        const getRaw17Sum = (r) => COST_17_ITEMS.reduce((s, it) => s + (r.costs[it.key] || 0), 0);
-        const fallbackCases = list.filter(r => getRaw17Sum(r) === 0 && (Number(r.reportedTotalCost) || 0) > 0);
-        const fallbackCostTotal = fallbackCases.reduce((s, r) => s + (Number(r.reportedTotalCost) || 0), 0);
-
-        // Find top cost drivers among loss cases (or all cases if no loss)
         const targetPool = lossCases.length > 0 ? lossCases : list;
         const poolTotalCost = targetPool.reduce((s, r) => s + getCost17Total(r), 0);
         const poolAvgCost = targetPool.length ? poolTotalCost / targetPool.length : 0;
 
-        const costSums = COST_17_ITEMS.map(item => ({
-          label: item.label,
-          sum: targetPool.reduce((s, r) => s + (r.costs[item.key] || 0), 0)
-        })).sort((a, b) => b.sum - a.sum);
-        const rawPoolSum = costSums.reduce((s, c) => s + c.sum, 0);
-
-        // Top departments by 醫療費用總額 inside targetPool when 17 items are not split
+        // Top cost-heavy departments inside targetPool by 醫療費用總額
         const poolDeptMap = {};
         targetPool.forEach(r => {
           if (!poolDeptMap[r.dept]) poolDeptMap[r.dept] = { dept: r.dept, cost: 0, count: 0 };
@@ -2414,23 +2333,11 @@
         }
 
         const twdMargin = netMargin * state.pointValue;
-        const costClause = rawPoolSum > 0
-          ? `主要成本耗用集中於${costSums.slice(0, 2).map(c => `${c.label}（${((c.sum / rawPoolSum) * 100).toFixed(0)}%）`).join('、')}`
-          : `虧損組醫療費用總額合計 ${fmtInt(poolTotalCost)} 點（件均 ${fmtInt(poolAvgCost)} 點）`;
-
         let lossSentence = '';
         if (lossCases.length > 0) {
-          const baseLossText = `虧損案件共 ${lossCases.length} 件，平均住院日較 GMLOS ${lossAvgLosDiff >= 0 ? '超標 ' + fmtSignedDec(lossAvgLosDiff, 1) : '縮短 ' + lossAvgLosDiff.toFixed(1)} 天，${costClause}，建議優先檢討高虧損個案之占床天數與費用結構`;
-          if (rawPoolSum === 0 && poolTotalCost > 0) {
-            lossSentence = `${baseLossText}；針對尚未拆入 17 項細項之個案已自動以「醫療費用總額」彙算${topDeptDesc ? `（${topDeptDesc}）` : ''}。`;
-          } else {
-            lossSentence = `${baseLossText}。`;
-          }
+          lossSentence = `虧損案件共 ${lossCases.length} 件，平均住院日較 GMLOS ${lossAvgLosDiff >= 0 ? '超標 ' + fmtSignedDec(lossAvgLosDiff, 1) : '縮短 ' + lossAvgLosDiff.toFixed(1)} 天，虧損組醫療費用總額合計 ${fmtInt(poolTotalCost)} 點（件均 ${fmtInt(poolAvgCost)} 點${topDeptDesc ? `，${topDeptDesc}` : ''}），建議依下方清單逐案檢討占床天數與費用結構。`;
         } else {
-          const allCostClause = rawPoolSum > 0
-            ? `主要成本耗用集中於${costSums.slice(0, 2).map(c => `${c.label}（${((c.sum / rawPoolSum) * 100).toFixed(0)}%）`).join('、')}`
-            : `尚未拆入 17 項細項時已自動以「醫療費用總額」合計 ${fmtInt(totalCost17)} 點（件均 ${fmtInt(poolAvgCost)} 點）彙算`;
-          lossSentence = `目前篩選範圍內全數案件皆維持正向結餘，${allCostClause}，整體費用控管表現良好。`;
+          lossSentence = `目前篩選範圍內全數案件皆維持正向結餘，醫療費用總額合計 ${fmtInt(totalCostAll)} 點（件均 ${fmtInt(poolAvgCost)} 點），整體費用控管表現良好。`;
         }
 
         const narrativeParts = [
@@ -2441,30 +2348,6 @@
           lossSentence
         ];
         summaryEl.textContent = narrativeParts.join('');
-
-        // Automatic 醫療費用總額 aggregation summary bar (shown when any case has no 17-item breakdown)
-        if (fallbackNoticeEl) {
-          if (fallbackCases.length > 0) {
-            const profCostAvg = profitCases.length ? profitCases.reduce((s, r) => s + getCost17Total(r), 0) / profitCases.length : 0;
-            const lossCostAvg = lossCases.length ? lossCases.reduce((s, r) => s + getCost17Total(r), 0) / lossCases.length : 0;
-            const costGap = lossCostAvg - profCostAvg;
-            fallbackNoticeEl.innerHTML = `
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="flex flex-wrap items-center gap-2 tabular-nums">
-                  <span class="badge-primary px-2 py-0.5 rounded font-medium">17 項未拆項自動彙算</span>
-                  <span class="text-[var(--foreground,#0f172a)]">共 <strong>${fallbackCases.length.toLocaleString('zh-TW')}</strong> 件以「醫療費用總額」彙算合計 <strong>${fmtInt(fallbackCostTotal)}</strong> 點</span>
-                  ${lossCases.length > 0 ? `<span class="text-[var(--muted-foreground,#475569)]">｜虧損組件均 <strong class="text-[var(--error,#dc2626)]">${fmtInt(lossCostAvg)}</strong> 點 vs 盈餘組 <strong class="text-[var(--success,#16a34a)]">${fmtInt(profCostAvg)}</strong> 點（差額 ${fmtSignedInt(costGap)} 點）</span>` : ''}
-                </div>
-                <button id="btnJumpCost17Tab" type="button" class="text-[var(--link,#2563eb)] hover:underline font-medium cursor-pointer shrink-0">前往費用結構彙算 →</button>
-              </div>
-            `;
-            fallbackNoticeEl.classList.remove('hidden');
-            const jumpBtn = document.getElementById('btnJumpCost17Tab');
-            if (jumpBtn) jumpBtn.addEventListener('click', () => switchTab('costs'));
-          } else {
-            fallbackNoticeEl.classList.add('hidden');
-          }
-        }
 
         // Sequential case-by-case review list (ordered by highest loss first, ALL cases accessible)
         const mode = (state.plSpotlightMode === 'all' || lossCases.length === 0) ? 'all' : 'loss';
@@ -2487,34 +2370,22 @@
             : m;
           const isDiffProfit = totalDiffVal >= 0;
           const losDiff = getLosDiff(r);
-          const raw17 = getRaw17Sum(r);
           const totalCost = getCost17Total(r);
           const medTotalDisplay = r.reportedTotalCost > 0 ? r.reportedTotalCost : totalCost;
           const claimedDisplay = r.totalClaimedCost > 0 ? fmtInt(r.totalClaimedCost) : '—';
           const drgFixedDisplay = r.drgFixedPayment > 0 ? fmtInt(r.drgFixedPayment) : '—';
           const marginPctCase = r.pointsAfter > 0 ? (m / r.pointsAfter) * 100 : 0;
+          const costRatioPct = r.pointsAfter > 0 ? (medTotalDisplay / r.pointsAfter) * 100 : 0;
+          const dailyCost = r.actualLos > 0 ? medTotalDisplay / r.actualLos : medTotalDisplay;
+          const ratioCls = costRatioPct > 100 ? 'badge-error' : 'badge-success';
 
-          let costStructureHtml = '';
-          if (raw17 > 0) {
-            const top2 = COST_17_ITEMS
-              .map(it => ({ label: it.label, val: (r.costs && r.costs[it.key]) || 0 }))
-              .filter(x => x.val > 0)
-              .sort((a, b) => b.val - a.val)
-              .slice(0, 2);
-            const topDesc = top2.map(c => `${c.label} ${((c.val / raw17) * 100).toFixed(0)}%`).join('、');
-            costStructureHtml = `
-              <div class="font-medium text-[var(--foreground,#0f172a)] tabular-nums">17 項細項合計：${fmtInt(raw17)}</div>
-              <div class="text-[11px] text-[var(--muted-foreground,#475569)]">主要耗用：${escapeHtml(topDesc || '—')}</div>
-            `;
-          } else {
-            costStructureHtml = `
-              <div class="flex flex-wrap items-center gap-1 tabular-nums">
-                <span class="badge-primary px-1.5 py-0.5 rounded text-[10px] font-medium">以醫療費用總額彙算</span>
-                <span class="font-semibold text-[var(--foreground,#0f172a)]">${fmtInt(totalCost)}</span>
-              </div>
-              <div class="text-[11px] text-[var(--muted-foreground,#475569)] tabular-nums">未拆 17 項｜結餘率 ${marginPctCase >= 0 ? '+' : ''}${marginPctCase.toFixed(1)}%</div>
-            `;
-          }
+          const costStructureHtml = `
+            <div class="flex flex-wrap items-center gap-1 tabular-nums">
+              <span class="${ratioCls} px-1.5 py-0.5 rounded text-[10px] font-medium">費用／支付 ${costRatioPct.toFixed(1)}%</span>
+              <span class="text-[11px] font-medium text-[var(--foreground,#0f172a)]">結餘率 ${marginPctCase >= 0 ? '+' : ''}${marginPctCase.toFixed(1)}%</span>
+            </div>
+            <div class="text-[11px] text-[var(--muted-foreground,#475569)] tabular-nums mt-0.5">日均醫療費用：${fmtInt(dailyCost)} 點／天</div>
+          `;
 
           const losBadgeCls = losDiff > 0.5 ? 'badge-error' : (losDiff < 0 ? 'badge-success' : 'badge-neutral');
           const losStatusTxt = losDiff > 0.5 ? `超標 ${fmtSignedDec(losDiff, 1)} 天` : (losDiff < 0 ? `縮短 ${Math.abs(losDiff).toFixed(1)} 天` : `持平 ${fmtSignedDec(losDiff, 1)} 天`);
@@ -3204,265 +3075,6 @@
       }
 
       // =========================================================================
-      // 7. RENDER TAB 2: 17-ITEM NHI COST BREAKDOWN
-      // =========================================================================
-      function renderCost17Tab(list) {
-        const barContainer = document.getElementById('cost17BarChart');
-        const plContainer = document.getElementById('costProfitLossChart');
-        const tbody = document.getElementById('cost17TableBody');
-
-        const profitCases = list.filter(r => getNetMargin(r) >= 0);
-        const lossCases = list.filter(r => getNetMargin(r) < 0);
-
-        const getRaw17Sum = (r) => COST_17_ITEMS.reduce((s, it) => s + (r.costs[it.key] || 0), 0);
-        let total17Detail = 0;
-        let fallbackTotal = 0;
-        let fallbackProfitSum = 0;
-        let fallbackLossSum = 0;
-        let fallbackCount = 0;
-
-        list.forEach(r => {
-          const s17 = getRaw17Sum(r);
-          if (s17 > 0) {
-            total17Detail += s17;
-          } else {
-            const rep = Number(r.reportedTotalCost) || 0;
-            if (rep > 0) {
-              fallbackCount++;
-              fallbackTotal += rep;
-              if (getNetMargin(r) >= 0) fallbackProfitSum += rep;
-              else fallbackLossSum += rep;
-            }
-          }
-        });
-
-        const grandAllCost = total17Detail + fallbackTotal;
-        const isPureFallback = total17Detail === 0 && fallbackTotal > 0;
-        const isMixedFallback = total17Detail > 0 && fallbackTotal > 0;
-
-        const stats = COST_17_ITEMS.map((item, idx) => {
-          let total = 0;
-          let profitSum = 0;
-          let lossSum = 0;
-          list.forEach(r => {
-            const v = r.costs[item.key] || 0;
-            total += v;
-            if (getNetMargin(r) >= 0) profitSum += v;
-            else lossSum += v;
-          });
-          const avgAll = list.length ? total / list.length : 0;
-          const avgProfit = profitCases.length ? profitSum / profitCases.length : 0;
-          const avgLoss = lossCases.length ? lossSum / lossCases.length : 0;
-          return {
-            index: idx + 1,
-            key: item.key,
-            label: item.label,
-            total,
-            avgAll,
-            avgProfit,
-            avgLoss,
-            lossGap: avgLoss - avgProfit,
-            isFallbackRow: false
-          };
-        });
-
-        const fallbackRow = {
-          index: 0,
-          key: '__reportedTotal__',
-          label: '醫療費用總額（未拆 17 項自動彙算）',
-          total: fallbackTotal,
-          avgAll: list.length ? fallbackTotal / list.length : 0,
-          avgProfit: profitCases.length ? fallbackProfitSum / profitCases.length : 0,
-          avgLoss: lossCases.length ? fallbackLossSum / lossCases.length : 0,
-          lossGap: (lossCases.length ? fallbackLossSum / lossCases.length : 0) - (profitCases.length ? fallbackProfitSum / profitCases.length : 0),
-          isFallbackRow: true
-        };
-
-        document.getElementById('costTabTotalLabel').textContent = fmtInt(grandAllCost);
-
-        // Bar ranking
-        if (isPureFallback) {
-          // Group by department using 醫療費用總額 so the chart stays immediately insightful
-          const deptMap = {};
-          list.forEach(r => {
-            if (!deptMap[r.dept]) deptMap[r.dept] = { dept: r.dept, total: 0, count: 0, profitSum: 0, profitCnt: 0, lossSum: 0, lossCnt: 0 };
-            const d = deptMap[r.dept];
-            const c = getCost17Total(r);
-            d.total += c;
-            d.count++;
-            if (getNetMargin(r) >= 0) { d.profitSum += c; d.profitCnt++; }
-            else { d.lossSum += c; d.lossCnt++; }
-          });
-          const deptRanked = Object.values(deptMap).sort((a, b) => b.total - a.total);
-          const maxDeptTotal = Math.max(...deptRanked.map(d => d.total), 1);
-
-          barContainer.innerHTML = `
-            <div class="surface-subtle rounded-lg p-3 text-xs text-[var(--muted-foreground,#475569)] mb-2 leading-relaxed">
-              <span class="badge-primary px-1.5 py-0.5 rounded font-medium mr-2">醫療費用總額自動彙算</span>
-              目前匯入之 ${fallbackCount.toLocaleString('zh-TW')} 件資料尚未拆入 17 項細項，系統已自動以<strong class="text-[var(--foreground,#0f172a)]">「醫療費用總額」（合計 ${fmtInt(grandAllCost)} 點）</strong>依科別彙算排行；若後續匯入含 17 項明細的工作表，將自動切換為 17 項細項排行。
-            </div>
-          ` + deptRanked.map((d, i) => {
-            const pct = grandAllCost > 0 ? (d.total / grandAllCost) * 100 : 0;
-            const wPct = (d.total / maxDeptTotal) * 100;
-            const avgC = d.count ? d.total / d.count : 0;
-            const barColor = i < 3 ? 'var(--chart-1,#2563eb)' : (i < 7 ? 'var(--chart-2,#0ea5e9)' : 'var(--chart-3,#0d9488)');
-            return `
-              <div class="text-xs">
-                <div class="flex items-center justify-between mb-1 gap-2">
-                  <span class="font-medium text-[var(--foreground,#0f172a)]">${i + 1}. ${escapeHtml(d.dept)}（${d.count} 件・件均 ${fmtInt(avgC)} 點）</span>
-                  <span class="tabular-nums text-[var(--muted-foreground,#475569)] shrink-0">
-                    <strong class="text-[var(--foreground,#0f172a)]">${fmtInt(d.total)}</strong> 點（${pct.toFixed(1)}%）
-                  </span>
-                </div>
-                <div class="w-full h-2.5 rounded-full bg-[var(--content,#f1f5f9)] overflow-hidden">
-                  <div class="h-full rounded-full transition-all duration-300" style="width: ${wPct.toFixed(1)}%; background-color: ${barColor};"></div>
-                </div>
-              </div>
-            `;
-          }).join('');
-
-          // Profit vs Loss comparison by total medical cost (Overall + Top 7 Depts)
-          const plRows = [
-            {
-              label: '全院合計',
-              avgProfit: profitCases.length ? fallbackProfitSum / profitCases.length : 0,
-              avgLoss: lossCases.length ? fallbackLossSum / lossCases.length : 0
-            },
-            ...deptRanked.slice(0, 7).map(d => ({
-              label: d.dept,
-              avgProfit: d.profitCnt ? d.profitSum / d.profitCnt : 0,
-              avgLoss: d.lossCnt ? d.lossSum / d.lossCnt : 0
-            }))
-          ];
-          const maxV = Math.max(...plRows.map(s => Math.max(s.avgProfit, s.avgLoss)), 1000) * 1.15;
-          const svgW = 460;
-          const rowH = 42;
-          const svgH = plRows.length * rowH + 24;
-          const labelW = 96;
-          const barMaxW = svgW - labelW - 78;
-
-          const rowsSvg = plRows.map((s, idx) => {
-            const y = idx * rowH + 10;
-            const wP = (s.avgProfit / maxV) * barMaxW;
-            const wL = (s.avgLoss / maxV) * barMaxW;
-            return `
-              <g>
-                <text x="${labelW - 8}" y="${y + 18}" text-anchor="end" fill="var(--foreground,#0f172a)" font-size="12">${escapeHtml(s.label)}</text>
-                <rect x="${labelW}" y="${y + 3}" width="${Math.max(2, wP).toFixed(1)}" height="11" rx="2.5" fill="var(--success,#16a34a)" fill-opacity="0.85" />
-                <text x="${(labelW + wP + 6).toFixed(1)}" y="${y + 13}" fill="var(--muted-foreground,#475569)" font-size="12">${fmtInt(s.avgProfit)}</text>
-                <rect x="${labelW}" y="${y + 17}" width="${Math.max(2, wL).toFixed(1)}" height="11" rx="2.5" fill="var(--error,#dc2626)" fill-opacity="0.85" />
-                <text x="${(labelW + wL + 6).toFixed(1)}" y="${y + 27}" fill="var(--error,#dc2626)" font-size="12">${fmtInt(s.avgLoss)}</text>
-              </g>
-            `;
-          }).join('');
-
-          plContainer.innerHTML = `
-            <div class="text-xs text-[var(--muted-foreground,#475569)] mb-2 tabular-nums">
-              件均「醫療費用總額」比較｜盈餘組：${profitCases.length} 件｜虧損組：${lossCases.length} 件
-            </div>
-            <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto min-w-[340px]" role="img" aria-label="盈餘組與虧損組件均醫療費用總額比較">
-              ${rowsSvg}
-            </svg>
-          `;
-        } else {
-          const barPool = isMixedFallback ? stats.concat([fallbackRow]) : stats;
-          const ranked = barPool.slice().sort((a, b) => b.total - a.total);
-          const maxItemTotal = Math.max(...ranked.map(s => s.total), 1);
-
-          barContainer.innerHTML = (isMixedFallback ? `
-            <div class="surface-subtle rounded-lg p-2.5 text-xs text-[var(--muted-foreground,#475569)] mb-2">
-              <span class="badge-primary px-1.5 py-0.5 rounded font-medium mr-2">混合彙算</span>
-              其中 ${fallbackCount.toLocaleString('zh-TW')} 件未含 17 項細項，已自動以「醫療費用總額（${fmtInt(fallbackTotal)} 點）」併入合計。
-            </div>
-          ` : '') + ranked.map((s, i) => {
-            const pct = grandAllCost > 0 ? (s.total / grandAllCost) * 100 : 0;
-            const wPct = (s.total / maxItemTotal) * 100;
-            const barColor = s.isFallbackRow ? 'var(--warning,#d97706)' : (i < 3 ? 'var(--chart-1,#2563eb)' : (i < 7 ? 'var(--chart-2,#0ea5e9)' : 'var(--chart-3,#0d9488)'));
-            const prefix = s.isFallbackRow ? '彙算・' : `${s.index}. `;
-            return `
-              <div class="text-xs">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-medium text-[var(--foreground,#0f172a)]">${prefix}${escapeHtml(s.label)}</span>
-                  <span class="tabular-nums text-[var(--muted-foreground,#475569)]">
-                    <strong class="text-[var(--foreground,#0f172a)]">${fmtInt(s.total)}</strong> 點（${pct.toFixed(1)}%）
-                  </span>
-                </div>
-                <div class="w-full h-2.5 rounded-full bg-[var(--content,#f1f5f9)] overflow-hidden">
-                  <div class="h-full rounded-full transition-all duration-300" style="width: ${wPct.toFixed(1)}%; background-color: ${barColor};"></div>
-                </div>
-              </div>
-            `;
-          }).join('');
-
-          // Profit vs Loss grouped horizontal bar SVG (Top 8 by combined avg)
-          const top8 = barPool.slice().sort((a, b) => Math.max(b.avgLoss, b.avgProfit) - Math.max(a.avgLoss, a.avgProfit)).slice(0, 8);
-          if (list.length === 0) {
-            plContainer.innerHTML = `<div class="h-[300px] flex items-center justify-center text-xs text-[var(--muted-foreground,#475569)]">無費用資料</div>`;
-          } else {
-            const maxV = Math.max(...top8.map(s => Math.max(s.avgProfit, s.avgLoss)), 1000) * 1.15;
-            const svgW = 460;
-            const rowH = 42;
-            const svgH = top8.length * rowH + 24;
-            const labelW = 92;
-            const barMaxW = svgW - labelW - 74;
-
-            const rowsSvg = top8.map((s, idx) => {
-              const y = idx * rowH + 10;
-              const wP = (s.avgProfit / maxV) * barMaxW;
-              const wL = (s.avgLoss / maxV) * barMaxW;
-              const shortLabel = s.isFallbackRow ? '醫療費用總額' : s.label;
-              return `
-                <g>
-                  <text x="${labelW - 8}" y="${y + 18}" text-anchor="end" fill="var(--foreground,#0f172a)" font-size="12">${escapeHtml(shortLabel)}</text>
-                  <rect x="${labelW}" y="${y + 3}" width="${Math.max(2, wP).toFixed(1)}" height="11" rx="2.5" fill="var(--success,#16a34a)" fill-opacity="0.85" />
-                  <text x="${(labelW + wP + 6).toFixed(1)}" y="${y + 13}" fill="var(--muted-foreground,#475569)" font-size="12">${fmtInt(s.avgProfit)}</text>
-                  <rect x="${labelW}" y="${y + 17}" width="${Math.max(2, wL).toFixed(1)}" height="11" rx="2.5" fill="var(--error,#dc2626)" fill-opacity="0.85" />
-                  <text x="${(labelW + wL + 6).toFixed(1)}" y="${y + 27}" fill="var(--error,#dc2626)" font-size="12">${fmtInt(s.avgLoss)}</text>
-                </g>
-              `;
-            }).join('');
-
-            plContainer.innerHTML = `
-              <div class="text-xs text-[var(--muted-foreground,#475569)] mb-2 tabular-nums">
-                盈餘組：${profitCases.length} 件｜虧損組：${lossCases.length} 件
-              </div>
-              <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto min-w-[340px]" role="img" aria-label="盈餘組與虧損組件均費用比較">
-                ${rowsSvg}
-              </svg>
-            `;
-          }
-        }
-
-        // Full 17-item table (prepend automatic 醫療費用總額彙算 row whenever fallback cases exist)
-        let tableRows = stats.slice();
-        if (state.costSort === 'totalDesc') tableRows.sort((a, b) => b.total - a.total);
-        else if (state.costSort === 'lossGapDesc') tableRows.sort((a, b) => b.lossGap - a.lossGap);
-        else tableRows.sort((a, b) => a.index - b.index);
-
-        if (fallbackTotal > 0) {
-          tableRows.unshift(fallbackRow);
-        }
-
-        tbody.innerHTML = tableRows.map(s => {
-          const pct = grandAllCost > 0 ? (s.total / grandAllCost) * 100 : 0;
-          const rowHighlight = s.isFallbackRow ? 'bg-[color-mix(in_srgb,var(--primary,#2563eb)_8%,transparent)]' : '';
-          const idxLabel = s.isFallbackRow ? '彙算' : String(s.index).padStart(2, '0');
-          return `
-            <tr class="data-row ${rowHighlight}">
-              <td class="py-2 px-3 text-[var(--muted-foreground,#475569)]">${idxLabel}</td>
-              <td class="py-2 px-3 font-medium">${escapeHtml(s.label)}</td>
-              <td class="py-2 px-3 text-right font-semibold">${fmtInt(s.total)}</td>
-              <td class="py-2 px-3 text-right">${pct.toFixed(2)}%</td>
-              <td class="py-2 px-3 text-right">${fmtInt(s.avgAll)}</td>
-              <td class="py-2 px-3 text-right">${fmtInt(s.avgProfit)}</td>
-              <td class="py-2 px-3 text-right">${fmtInt(s.avgLoss)}</td>
-              <td class="py-2 px-3 text-right font-medium" style="color: ${s.lossGap > 0 ? 'var(--error,#dc2626)' : 'var(--success,#16a34a)'}">${fmtSignedInt(s.lossGap)}</td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      // =========================================================================
       // 8. RENDER TAB 3: CODING AUDIT & QUALITY
       // =========================================================================
       function renderQualityTab(list) {
@@ -3692,26 +3304,27 @@
         const nhiBox = document.getElementById('drawerNhiMetaBox');
         const nhiGrid = document.getElementById('drawerNhiMetaGrid');
         if (nhiBox && nhiGrid) {
-          const hasNhi = rec.drgFixedPayment > 0 || rec.stdPayment > 0 || rec.upperLimit > 0 || rec.regionalAddon > 0 || rec.cmiAddon > 0 || rec.totalClaimedCost > 0;
-          if (hasNhi) {
-            const cells = [
-              ['DRG 支付定額', rec.drgFixedPayment ? fmtInt(rec.drgFixedPayment) : '—'],
-              ['標準給付額', rec.stdPayment ? fmtInt(rec.stdPayment) : '—'],
-              ['下限額／上限額', (rec.lowerLimit || rec.upperLimit) ? `${fmtInt(rec.lowerLimit || 0)} / ${fmtInt(rec.upperLimit || 0)}` : '—'],
-              ['總申報費用', rec.totalClaimedCost ? fmtInt(rec.totalClaimedCost) : '—'],
-              ['區域醫院加成', rec.regionalAddon ? `${rec.regionalAddon}` : '—'],
-              ['兒童／CMI 加成', `${rec.childAddon || 0} / ${rec.cmiAddon || 0}`]
-            ];
-            nhiGrid.innerHTML = cells.map(([lbl, val]) => `
-              <div>
-                <span class="text-[var(--muted-foreground,#475569)] block">${lbl}</span>
-                <span class="font-semibold tabular-nums">${val}</span>
-              </div>
-            `).join('');
-            nhiBox.classList.remove('hidden');
-          } else {
-            nhiBox.classList.add('hidden');
-          }
+          const totalDiffDrawer = (rec.reportedTotalDiff !== null && rec.reportedTotalDiff !== undefined && isFinite(rec.reportedTotalDiff))
+            ? rec.reportedTotalDiff
+            : margin;
+          const cells = [
+            ['實際支付點數', fmtInt(rec.pointsAfter)],
+            ['醫療費用總額', fmtInt(cost17)],
+            ['總申報費用', rec.totalClaimedCost ? fmtInt(rec.totalClaimedCost) : '—'],
+            ['總差額', fmtSignedInt(totalDiffDrawer)],
+            ['DRG 支付定額', rec.drgFixedPayment ? fmtInt(rec.drgFixedPayment) : '—'],
+            ['標準給付額', rec.stdPayment ? fmtInt(rec.stdPayment) : '—'],
+            ['下限額／上限額', (rec.lowerLimit || rec.upperLimit) ? `${fmtInt(rec.lowerLimit || 0)} / ${fmtInt(rec.upperLimit || 0)}` : '—'],
+            ['區域醫院加成', rec.regionalAddon ? `${rec.regionalAddon}` : '—'],
+            ['兒童／CMI 加成', `${rec.childAddon || 0} / ${rec.cmiAddon || 0}`]
+          ];
+          nhiGrid.innerHTML = cells.map(([lbl, val]) => `
+            <div>
+              <span class="text-[var(--muted-foreground,#475569)] block">${lbl}</span>
+              <span class="font-semibold tabular-nums">${val}</span>
+            </div>
+          `).join('');
+          nhiBox.classList.remove('hidden');
         }
 
         document.getElementById('drawerRw').textContent = rec.rw.toFixed(4);
@@ -3743,33 +3356,6 @@
         document.getElementById('drawerReadmit').outerHTML = `<span id="drawerReadmit" class="inline-block mt-1">${readmitBadgeHtml(rec.readmit14d)}</span>`;
         document.getElementById('drawerAuditNote').textContent = rec.auditNote || '無備註';
 
-        const sum17Drawer = COST_17_ITEMS.reduce((s, it) => s + (rec.costs[it.key] || 0), 0);
-        const usingTotalFallback = sum17Drawer === 0 && cost17 > 0;
-        document.getElementById('drawerCost17Total').textContent = usingTotalFallback
-          ? `醫療費用總額彙算：${fmtInt(cost17)} 點`
-          : `17 項合計：${fmtInt(cost17)} 點`;
-        const maxC = Math.max(...COST_17_ITEMS.map(it => rec.costs[it.key] || 0), 1);
-        const fallbackBanner = usingTotalFallback
-          ? `<div class="surface-subtle rounded-lg p-2.5 text-xs text-[var(--muted-foreground,#475569)] mb-2 leading-relaxed">
-               <span class="badge-primary px-1.5 py-0.5 rounded font-medium mr-2">醫療費用總額彙算</span>
-               本案尚未匯入 17 項細項，已自動以「醫療費用總額」<strong class="text-[var(--foreground,#0f172a)] tabular-nums">${fmtInt(cost17)}</strong> 點彙算財務盈虧（可於匯入視窗補充 17 項費用明細表或點下方「編輯此個案」填寫細項）。
-             </div>`
-          : '';
-        document.getElementById('drawerCostList').innerHTML = fallbackBanner + COST_17_ITEMS.map((it, idx) => {
-          const val = rec.costs[it.key] || 0;
-          const pct = sum17Drawer > 0 ? (val / sum17Drawer) * 100 : 0;
-          const barW = (val / maxC) * 100;
-          return `
-            <div class="grid grid-cols-12 items-center gap-2">
-              <div class="col-span-4 text-[var(--muted-foreground,#475569)] truncate">${String(idx + 1).padStart(2, '0')}. ${escapeHtml(it.label)}</div>
-              <div class="col-span-5 h-2 rounded-full bg-[var(--content,#f1f5f9)] overflow-hidden">
-                <div class="h-full rounded-full" style="width: ${barW.toFixed(1)}%; background-color: ${val > 0 ? 'var(--chart-1,#2563eb)' : 'transparent'};"></div>
-              </div>
-              <div class="col-span-3 text-right tabular-nums ${val === 0 ? 'text-[var(--muted-foreground,#475569)]' : 'font-medium'}">${usingTotalFallback ? '未拆項' : `${fmtInt(val)} (${pct.toFixed(0)}%)`}</div>
-            </div>
-          `;
-        }).join('');
-
         document.getElementById('caseDrawerBackdrop').classList.remove('hidden');
       }
 
@@ -3781,27 +3367,8 @@
       // =========================================================================
       // 11. ADD / EDIT CASE MODAL
       // =========================================================================
-      function buildCost17FormGrid() {
-        const grid = document.getElementById('formCost17Grid');
-        grid.innerHTML = COST_17_ITEMS.map((item, idx) => `
-          <div>
-            <label for="fc_${item.key}" class="block text-[var(--muted-foreground,#475569)] mb-1">${String(idx + 1).padStart(2, '0')}. ${escapeHtml(item.label)}</label>
-            <input id="fc_${item.key}" data-cost-key="${item.key}" type="number" min="0" step="1" value="0" class="cost17-input input-field rounded-lg px-2 py-1.5 w-full tabular-nums" />
-          </div>
-        `).join('');
-
-        grid.querySelectorAll('.cost17-input').forEach(inp => {
-          inp.addEventListener('input', updateCaseFormLivePreview);
-        });
-      }
-
       function updateCaseFormLivePreview() {
-        let sum = 0;
-        document.querySelectorAll('.cost17-input').forEach(inp => {
-          sum += Math.max(0, parseFloat(inp.value) || 0);
-        });
-        document.getElementById('formCost17LiveSum').textContent = `合計：${fmtInt(sum)} 點`;
-
+        const totalCost = Math.max(0, parseFloat(document.getElementById('fReportedTotalCost').value) || 0);
         const gmlos = parseFloat(document.getElementById('fGmlos').value) || 0;
         const alos = parseFloat(document.getElementById('fActualLos').value) || 0;
         const pBefore = parseFloat(document.getElementById('fPointsBefore').value) || 0;
@@ -3809,9 +3376,9 @@
 
         const losDiff = alos - gmlos;
         const audDiff = pAfter - pBefore;
-        const margin = pAfter - sum;
+        const margin = pAfter - totalCost;
         document.getElementById('formLivePreview').textContent =
-          `住院日差：${fmtSignedDec(losDiff, 1)} 天｜覆核差：${fmtSignedInt(audDiff)} 點｜DRG 結餘：${fmtSignedInt(margin)} 點`;
+          `住院日差：${fmtSignedDec(losDiff, 1)} 天｜覆核差：${fmtSignedInt(audDiff)} 點｜總差額：${fmtSignedInt(margin)} 點`;
       }
 
       function openCaseFormModal(rec) {
@@ -3820,7 +3387,7 @@
         document.getElementById('formEditOriginalKey').value = isEdit ? rec.id : '';
 
         const months = Array.from(new Set(state.records.map(r => r.month))).sort();
-        const latestMonth = months[months.length - 1] || '2026-12';
+        const latestMonth = months[months.length - 1] || '2026-11';
 
         document.getElementById('fMonth').value = isEdit ? rec.month : latestMonth;
         document.getElementById('fCaseId').value = isEdit ? rec.caseId : `DRG${latestMonth.replace('-', '')}${String(state.records.length + 1).padStart(2, '0')}`;
@@ -3835,17 +3402,15 @@
         document.getElementById('fActualLos').value = isEdit ? rec.actualLos : 7;
         document.getElementById('fPointsBefore').value = isEdit ? rec.pointsBefore : 86500;
         document.getElementById('fPointsAfter').value = isEdit ? rec.pointsAfter : 118500;
+        document.getElementById('fReportedTotalCost').value = isEdit ? getCost17Total(rec) : 92000;
+        document.getElementById('fTotalClaimedCost').value = isEdit ? (rec.totalClaimedCost || 0) : 98000;
+        document.getElementById('fDrgFixedPayment').value = isEdit ? (rec.drgFixedPayment || 0) : 115000;
         document.getElementById('fCcMcc').value = isEdit ? rec.ccMcc : 'MCC';
         document.getElementById('fPoa').value = isEdit ? rec.poaStatus : '完整';
         document.getElementById('fReadmit').value = isEdit ? rec.readmit14d : '無';
         document.getElementById('fAiAssisted').value = isEdit ? rec.aiAssisted : 'AI 補編升階';
         document.getElementById('fNote').value = isEdit ? rec.auditNote : '';
         document.getElementById('fProfitLossNote').value = isEdit ? (rec.profitLossNote || '') : '';
-
-        COST_17_ITEMS.forEach(item => {
-          const inp = document.getElementById(`fc_${item.key}`);
-          if (inp) inp.value = isEdit ? (rec.costs[item.key] || 0) : (item.key === 'wardFee' ? 18500 : item.key === 'drugFee' ? 16200 : item.key === 'specialMaterialFee' ? 24000 : item.key === 'labExamFee' ? 12800 : item.key === 'treatmentFee' ? 9500 : item.key === 'diagnosisFee' ? 5200 : 0);
-        });
 
         updateCaseFormLivePreview();
         document.getElementById('caseFormModalBackdrop').classList.remove('hidden');
@@ -4440,22 +4005,23 @@
 
       function getExportHeadersAndRows(list) {
         const headers = [
-          '申報月份', '個案編號', '科別', '主治醫師', 'DRG代碼', 'DRG名稱', '主診斷ICD-10',
-          '覆核前RW', '健保權重(RW)', '幾何平均住院日(GMLOS)', '實際住院日(ALOS)', '住院日差異',
+          '申報月份', '住院號', '病歷號', '科別', '主治醫師', 'DRG碼', 'DRG費用名稱', '主診斷ICD-10',
+          '覆核前RW', '權重(RW)', '平均住院天數(GMLOS)', '個案住院天數(ALOS)', '天數差異',
           '有無CC/MCC', 'POA是否完整', '14天有無非計畫再住院', 'AI輔助狀態',
-          '覆核前點數', '覆核後點數', '覆核差異點數', '17項健保費用合計', 'DRG結餘點數', '盈虧分析說明',
-          ...COST_17_ITEMS.map(it => it.label),
-          '審查備註'
+          '支付點數(覆核前)', '實際支付點數(覆核後)', '覆核差異點數',
+          '醫療費用總額', '總申報費用', '總差額', 'DRG支付定額', '盈虧分析說明', '審查備註'
         ];
         const rows = list.map(r => {
-          const cost17 = getCost17Total(r);
+          const totalCost = getCost17Total(r);
+          const totalDiff = (r.reportedTotalDiff !== null && r.reportedTotalDiff !== undefined && isFinite(r.reportedTotalDiff))
+            ? r.reportedTotalDiff
+            : getNetMargin(r);
           return [
-            r.month, r.caseId, r.dept, r.physician, r.drgCode, r.drgName, r.icd,
+            r.month, r.caseId, r.chartNo || '', r.dept, r.physician, r.drgCode, r.drgName, r.icd,
             Number(r.rwBefore.toFixed(4)), Number(r.rw.toFixed(4)), Number(r.gmlos.toFixed(1)), r.actualLos, Number(getLosDiff(r).toFixed(1)),
             r.ccMcc === 'NONE' ? '無' : r.ccMcc, r.poaStatus, r.readmit14d, r.aiAssisted,
-            r.pointsBefore, r.pointsAfter, getAuditDiff(r), cost17, getNetMargin(r), r.profitLossNote,
-            ...COST_17_ITEMS.map(it => r.costs[it.key] || 0),
-            r.auditNote
+            r.pointsBefore, r.pointsAfter, getAuditDiff(r),
+            totalCost, r.totalClaimedCost || 0, totalDiff, r.drgFixedPayment || 0, r.profitLossNote, r.auditNote
           ];
         });
         return { headers, rows };
@@ -5482,13 +5048,15 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
       // 13. EVENT LISTENERS & INITIALIZATION
       // =========================================================================
       function switchTab(tabKey) {
-        state.activeTab = tabKey;
-        ['overview', 'costs', 'quality', 'cases'].forEach(k => {
+        const validTabs = ['overview', 'quality', 'cases'];
+        const target = validTabs.includes(tabKey) ? tabKey : 'overview';
+        state.activeTab = target;
+        validTabs.forEach(k => {
           const btn = document.getElementById(`tab-${k}`);
           const panel = document.getElementById(`panel-${k}`);
-          const active = k === tabKey;
-          btn.setAttribute('aria-selected', String(active));
-          panel.classList.toggle('hidden', !active);
+          const active = k === target;
+          if (btn) btn.setAttribute('aria-selected', String(active));
+          if (panel) panel.classList.toggle('hidden', !active);
         });
       }
 
@@ -5631,10 +5199,6 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
         });
 
         // Sorts & Pagination
-        document.getElementById('costSortSelect').addEventListener('change', e => {
-          state.costSort = e.target.value;
-          renderCost17Tab(getFilteredRecords());
-        });
         document.getElementById('caseSortSelect').addEventListener('change', e => {
           state.caseSort = e.target.value;
           state.page = 1;
@@ -5660,7 +5224,7 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
           const csv = buildCsvFromRecords(list);
           const tag = state.filters.month === 'ALL' ? '全部月份' : state.filters.month;
           triggerDownload(csv, `TW-DRGs財務決策報表_${tag}.csv`, 'text/csv;charset=utf-8;');
-          showToast(`已匯出 ${list.length} 筆個案 CSV 報表（含主治醫師、盈虧分析說明與 17 項費用）。`);
+          showToast(`已匯出 ${list.length} 筆個案 CSV 報表（含主治醫師、醫療費用總額與盈虧分析說明）。`);
         });
 
         // Drawer controls
@@ -5690,23 +5254,20 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
         document.getElementById('caseFormModalBackdrop').addEventListener('click', e => {
           if (e.target === e.currentTarget) closeCaseFormModal();
         });
-        ['fGmlos', 'fActualLos', 'fPointsBefore', 'fPointsAfter'].forEach(id => {
-          document.getElementById(id).addEventListener('input', updateCaseFormLivePreview);
+        ['fGmlos', 'fActualLos', 'fPointsBefore', 'fPointsAfter', 'fReportedTotalCost', 'fTotalClaimedCost', 'fDrgFixedPayment'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('input', updateCaseFormLivePreview);
         });
         document.getElementById('btnAutoProfitLossNote').addEventListener('click', () => {
-          const costs = {};
-          COST_17_ITEMS.forEach(it => {
-            const inp = document.getElementById(`fc_${it.key}`);
-            costs[it.key] = Math.max(0, Math.round(parseFloat(inp.value) || 0));
-          });
           const draft = {
             gmlos: parseFloat(document.getElementById('fGmlos').value) || 5.0,
             actualLos: parseFloat(document.getElementById('fActualLos').value) || 5,
             pointsBefore: parseFloat(document.getElementById('fPointsBefore').value) || 0,
             pointsAfter: parseFloat(document.getElementById('fPointsAfter').value) || 0,
+            reportedTotalCost: Math.max(0, Math.round(parseFloat(document.getElementById('fReportedTotalCost').value) || 0)),
             ccMcc: document.getElementById('fCcMcc').value,
             aiAssisted: document.getElementById('fAiAssisted').value,
-            costs
+            costs: {}
           };
           document.getElementById('fProfitLossNote').value = generateProfitLossAnalysis(draft);
         });
@@ -5714,15 +5275,17 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
         document.getElementById('caseForm').addEventListener('submit', e => {
           e.preventDefault();
           const origId = document.getElementById('formEditOriginalKey').value;
-          const costs = {};
-          COST_17_ITEMS.forEach(it => {
-            const inp = document.getElementById(`fc_${it.key}`);
-            costs[it.key] = Math.max(0, Math.round(parseFloat(inp.value) || 0));
-          });
+          const prevRec = origId ? state.records.find(r => r.id === origId) : null;
 
           const month = document.getElementById('fMonth').value;
           const caseId = document.getElementById('fCaseId').value.trim();
+          const reportedTotalCost = Math.max(0, Math.round(parseFloat(document.getElementById('fReportedTotalCost').value) || 0));
+          const totalClaimedCost = Math.max(0, Math.round(parseFloat(document.getElementById('fTotalClaimedCost').value) || 0));
+          const drgFixedPayment = Math.max(0, Math.round(parseFloat(document.getElementById('fDrgFixedPayment').value) || 0));
+          const ptsAfter = Math.round(parseFloat(document.getElementById('fPointsAfter').value) || 0);
+
           const newRec = normalizeRecord({
+            ...(prevRec || {}),
             id: origId || `${month.replace('-', '')}-${caseId}-${Date.now().toString(36).slice(-4)}`,
             month,
             caseId,
@@ -5739,11 +5302,15 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
             poaStatus: document.getElementById('fPoa').value,
             readmit14d: document.getElementById('fReadmit').value,
             pointsBefore: document.getElementById('fPointsBefore').value,
-            pointsAfter: document.getElementById('fPointsAfter').value,
+            pointsAfter: ptsAfter,
+            reportedTotalCost,
+            totalClaimedCost,
+            drgFixedPayment,
+            reportedTotalDiff: ptsAfter - reportedTotalCost,
             aiAssisted: document.getElementById('fAiAssisted').value,
             auditNote: document.getElementById('fNote').value,
             profitLossNote: document.getElementById('fProfitLossNote').value,
-            costs
+            costs: {}
           });
 
           if (origId) {
@@ -5960,7 +5527,7 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
           const sample = generateMonthRecords(nextM, 5, 99123).slice(0, 3);
           const csv = buildCsvFromRecords(sample);
           triggerDownload(csv, `TW-DRGs_每月匯入標準範本_${nextM}.csv`, 'text/csv;charset=utf-8;');
-          showToast('已下載標準 CSV 匯入範本（含主治醫師、盈虧分析說明與 17 項健保費用欄位）。');
+          showToast('已下載標準 CSV 匯入範本（含主治醫師、醫療費用總額與盈虧分析說明欄位）。');
         });
 
         // Empty-state quick action buttons
@@ -6012,7 +5579,6 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
       }
 
       // Boot
-      buildCost17FormGrid();
       loadRecords();
       syncFilterOptions();
       initEvents();
