@@ -2023,6 +2023,7 @@
           pointsAfter: safePtsAfter,
           reportedTotalCost: Math.max(0, Math.round(optNum(raw.reportedTotalCost))),
           totalClaimedCost: Math.max(0, Math.round(optNum(raw.totalClaimedCost))),
+          reportedTotalDiff: (raw.reportedTotalDiff !== null && raw.reportedTotalDiff !== undefined && raw.reportedTotalDiff !== '' && isFinite(parseFloat(raw.reportedTotalDiff))) ? Math.round(parseFloat(raw.reportedTotalDiff)) : null,
           drgFixedPayment: Math.max(0, Math.round(optNum(raw.drgFixedPayment))),
           coderName: String(raw.coderName || '').trim(),
           diffNote: String(raw.diffNote || '').trim(),
@@ -2481,10 +2482,16 @@
 
         const rowsHtml = shownCases.map((r, idx) => {
           const m = getNetMargin(r);
-          const isProfit = m >= 0;
+          const totalDiffVal = (r.reportedTotalDiff !== null && r.reportedTotalDiff !== undefined && isFinite(r.reportedTotalDiff))
+            ? r.reportedTotalDiff
+            : m;
+          const isDiffProfit = totalDiffVal >= 0;
           const losDiff = getLosDiff(r);
           const raw17 = getRaw17Sum(r);
           const totalCost = getCost17Total(r);
+          const medTotalDisplay = r.reportedTotalCost > 0 ? r.reportedTotalCost : totalCost;
+          const claimedDisplay = r.totalClaimedCost > 0 ? fmtInt(r.totalClaimedCost) : '—';
+          const drgFixedDisplay = r.drgFixedPayment > 0 ? fmtInt(r.drgFixedPayment) : '—';
           const marginPctCase = r.pointsAfter > 0 ? (m / r.pointsAfter) * 100 : 0;
 
           let costStructureHtml = '';
@@ -2496,16 +2503,16 @@
               .slice(0, 2);
             const topDesc = top2.map(c => `${c.label} ${((c.val / raw17) * 100).toFixed(0)}%`).join('、');
             costStructureHtml = `
-              <div class="font-medium text-[var(--foreground,#0f172a)] tabular-nums">17 項細項合計：${fmtInt(raw17)} 點</div>
+              <div class="font-medium text-[var(--foreground,#0f172a)] tabular-nums">17 項細項合計：${fmtInt(raw17)}</div>
               <div class="text-[11px] text-[var(--muted-foreground,#475569)]">主要耗用：${escapeHtml(topDesc || '—')}</div>
             `;
           } else {
             costStructureHtml = `
-              <div class="flex flex-wrap items-center gap-1.5 tabular-nums">
-                <span class="badge-primary px-1.5 py-0.5 rounded text-[10px] font-medium">醫療費用總額彙算</span>
-                <span class="font-semibold text-[var(--foreground,#0f172a)]">${fmtInt(totalCost)} 點</span>
+              <div class="flex flex-wrap items-center gap-1 tabular-nums">
+                <span class="badge-primary px-1.5 py-0.5 rounded text-[10px] font-medium">以醫療費用總額彙算</span>
+                <span class="font-semibold text-[var(--foreground,#0f172a)]">${fmtInt(totalCost)}</span>
               </div>
-              <div class="text-[11px] text-[var(--muted-foreground,#475569)] tabular-nums">未拆 17 項細項｜實際支付 ${fmtInt(r.pointsAfter)} 點（結餘率 ${marginPctCase >= 0 ? '+' : ''}${marginPctCase.toFixed(1)}%）</div>
+              <div class="text-[11px] text-[var(--muted-foreground,#475569)] tabular-nums">未拆 17 項｜結餘率 ${marginPctCase >= 0 ? '+' : ''}${marginPctCase.toFixed(1)}%</div>
             `;
           }
 
@@ -2514,29 +2521,42 @@
 
           return `
             <tr class="data-row cursor-pointer" data-pl-open="${escapeHtml(r.id)}">
-              <td class="py-2.5 px-3 font-mono text-[var(--muted-foreground,#475569)] whitespace-nowrap">#${idx + 1}</td>
-              <td class="py-2.5 px-3">
+              <td class="py-2.5 px-2.5 font-mono text-[var(--muted-foreground,#475569)] whitespace-nowrap">#${idx + 1}</td>
+              <td class="py-2.5 px-2.5">
                 <div class="font-semibold whitespace-nowrap">
                   <span class="font-mono text-[var(--primary,#2563eb)]">${escapeHtml(r.caseId)}</span>
                   <span class="ml-1.5 text-[var(--foreground,#0f172a)]">${escapeHtml(r.physician)}</span>
                   <span class="ml-1 text-[11px] text-[var(--muted-foreground,#475569)]">・${escapeHtml(r.dept)}</span>
                 </div>
-                <div class="text-[11px] text-[var(--muted-foreground,#475569)] truncate max-w-[260px]" title="${escapeHtml(r.drgCode + ' ' + r.drgName)}">
+                <div class="text-[11px] text-[var(--muted-foreground,#475569)] truncate max-w-[220px]" title="${escapeHtml(r.drgCode + ' ' + r.drgName)}">
                   ${escapeHtml(fmtMonthRoc(r.month))}｜${escapeHtml(r.drgCode)} ${escapeHtml(r.drgName)}
                 </div>
               </td>
-              <td class="py-2.5 px-3 whitespace-nowrap tabular-nums">
+              <td class="py-2.5 px-2.5 text-right whitespace-nowrap tabular-nums">
+                <div class="font-semibold text-[var(--foreground,#0f172a)]">${fmtInt(r.pointsAfter)}</div>
+                ${r.pointsBefore !== r.pointsAfter ? `<div class="text-[11px] text-[var(--muted-foreground,#475569)]">原 ${fmtInt(r.pointsBefore)}</div>` : ''}
+              </td>
+              <td class="py-2.5 px-2.5 text-right whitespace-nowrap tabular-nums font-medium text-[var(--foreground,#0f172a)]">
+                ${fmtInt(medTotalDisplay)}
+              </td>
+              <td class="py-2.5 px-2.5 text-right whitespace-nowrap tabular-nums text-[var(--foreground,#0f172a)]">
+                ${claimedDisplay}
+              </td>
+              <td class="py-2.5 px-2.5 text-right whitespace-nowrap tabular-nums">
+                <span class="${isDiffProfit ? 'badge-success' : 'badge-error'} px-2 py-0.5 rounded font-semibold">${fmtSignedInt(totalDiffVal)}</span>
+                ${r.diffNote ? `<div class="text-[11px] text-[var(--muted-foreground,#475569)] mt-0.5">${escapeHtml(r.diffNote)}</div>` : ''}
+              </td>
+              <td class="py-2.5 px-2.5 text-right whitespace-nowrap tabular-nums text-[var(--foreground,#0f172a)]">
+                ${drgFixedDisplay}
+              </td>
+              <td class="py-2.5 px-2.5 whitespace-nowrap tabular-nums">
                 <div class="text-[var(--foreground,#0f172a)]">實際 <strong>${r.actualLos}</strong> 天 ／ 平均 ${r.gmlos.toFixed(1)} 天</div>
                 <span class="${losBadgeCls} inline-block mt-0.5 px-1.5 py-0.5 rounded text-[11px] font-medium">${losStatusTxt}</span>
               </td>
-              <td class="py-2.5 px-3" style="min-width:220px;">
+              <td class="py-2.5 px-2.5" style="min-width:190px;">
                 ${costStructureHtml}
               </td>
-              <td class="py-2.5 px-3 text-right whitespace-nowrap tabular-nums">
-                <span class="${isProfit ? 'badge-success' : 'badge-error'} px-2 py-0.5 rounded font-semibold">${fmtSignedInt(m)} 點</span>
-                <div class="text-[11px] text-[var(--muted-foreground,#475569)] mt-0.5">覆核 ${fmtInt(r.pointsBefore)} → ${fmtInt(r.pointsAfter)}</div>
-              </td>
-              <td class="py-2.5 px-3 text-xs text-[var(--foreground,#0f172a)] leading-relaxed max-w-[260px]">
+              <td class="py-2.5 px-2.5 text-xs text-[var(--foreground,#0f172a)] leading-relaxed max-w-[260px]">
                 ${escapeHtml(r.profitLossNote)}
               </td>
             </tr>
@@ -2560,13 +2580,17 @@
           <div class="overflow-x-auto overflow-y-auto max-h-[440px] custom-scrollbar rounded-lg border border-[var(--card-border,#e2e8f0)]">
             <table class="w-full text-left border-collapse text-xs">
               <thead class="sticky top-0 z-10 bg-[var(--card,#ffffff)] shadow-[0_1px_0_0_var(--border,#cbd5e1)]">
-                <tr class="text-[var(--muted-foreground,#475569)]">
-                  <th class="py-2 px-3 font-medium">序號</th>
-                  <th class="py-2 px-3 font-medium">個案／主治醫師／DRG</th>
-                  <th class="py-2 px-3 font-medium">占床天數檢討</th>
-                  <th class="py-2 px-3 font-medium">費用結構（17 項／未拆項自動以醫療費用總額彙算）</th>
-                  <th class="py-2 px-3 font-medium text-right">DRG 淨結餘</th>
-                  <th class="py-2 px-3 font-medium">逐案盈虧分析說明</th>
+                <tr class="text-[var(--muted-foreground,#475569)] whitespace-nowrap">
+                  <th class="py-2 px-2.5 font-medium">序號</th>
+                  <th class="py-2 px-2.5 font-medium">個案／主治醫師／DRG</th>
+                  <th class="py-2 px-2.5 font-medium text-right">實際支付點數</th>
+                  <th class="py-2 px-2.5 font-medium text-right">醫療費用總額</th>
+                  <th class="py-2 px-2.5 font-medium text-right">總申報費用</th>
+                  <th class="py-2 px-2.5 font-medium text-right">總差額</th>
+                  <th class="py-2 px-2.5 font-medium text-right">DRG支付定額</th>
+                  <th class="py-2 px-2.5 font-medium">占床天數檢討</th>
+                  <th class="py-2 px-2.5 font-medium">費用結構檢討</th>
+                  <th class="py-2 px-2.5 font-medium">逐案盈虧分析說明</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[var(--card-border,#e2e8f0)]">${rowsHtml}</tbody>
@@ -3938,6 +3962,7 @@
         const drgFixedPayment = parseNum(pickExact(['DRG支付定額', '定額點數']));
         const reportedTotalCost = parseNum(pickExact(['醫療費用總額', '17項健保費用合計', '總醫療費用', '實際醫療費用']));
         const totalClaimedCost = parseNum(pickExact(['總申報費用', '申報費用']));
+        const reportedTotalDiff = parseNum(pickExact(['總差額', 'DRG總差額', '申報總差額', '差額']));
 
         const pointsAfter = isFinite(rawPtsAfter) ? rawPtsAfter : (isFinite(drgFixedPayment) ? drgFixedPayment : (isFinite(rawPtsBefore) ? rawPtsBefore : 0));
         const pointsBefore = isFinite(rawPtsBefore) ? rawPtsBefore : pointsAfter;
@@ -3983,6 +4008,7 @@
           pointsAfter,
           reportedTotalCost: isFinite(reportedTotalCost) && reportedTotalCost >= 0 ? Math.round(reportedTotalCost) : 0,
           totalClaimedCost: isFinite(totalClaimedCost) && totalClaimedCost >= 0 ? Math.round(totalClaimedCost) : 0,
+          reportedTotalDiff: isFinite(reportedTotalDiff) ? Math.round(reportedTotalDiff) : null,
           drgFixedPayment: isFinite(drgFixedPayment) && drgFixedPayment >= 0 ? Math.round(drgFixedPayment) : 0,
           coderName,
           diffNote,
