@@ -411,6 +411,187 @@
     .custom-scrollbar::-webkit-scrollbar-thumb:hover {
       background-color: var(--primary,#2563eb);
     }
+    /* Extended utility & feature classes (100% standalone offline) */
+    .inline { display: inline; }
+    .pr-2 { padding-right: 0.5rem; }
+    .w-28 { width: 7rem; }
+    .w-32 { width: 8rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-w-\[1320px\] { max-width: 1320px; }
+    .max-h-\[94vh\] { max-height: 94vh; }
+    .min-w-\[520px\] { min-width: 520px; }
+    .min-h-\[320px\] { min-height: 320px; }
+    .border-\[\#1e293b\] { border-color: #1e293b; }
+    .border-\[\#e2e8f0\] { border-color: #e2e8f0; }
+    .bg-\[\#fef2f2\] { background-color: #fef2f2; }
+    .bg-\[\#fff7ed\] { background-color: #fff7ed; }
+    .bg-\[\#f8fafc\] { background-color: #f8fafc; }
+    .text-\[\#0f172a\] { color: #0f172a; }
+    .text-\[\#1e293b\] { color: #1e293b; }
+    .text-\[\#475569\] { color: #475569; }
+    .text-\[\#64748b\] { color: #64748b; }
+    .text-\[\#991b1b\] { color: #991b1b; }
+    .text-\[\#dc2626\] { color: #dc2626; }
+    .text-\[\#9a3412\] { color: #9a3412; }
+    .text-\[\#c2410c\] { color: #c2410c; }
+    @media (min-width: 1280px) {
+      .xl\:grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    }
+    .badge-orange {
+      background-color: rgba(234, 88, 12, 0.14);
+      color: #c2410c;
+      border: 1px solid rgba(234, 88, 12, 0.32);
+    }
+    .badge-yellow {
+      background-color: rgba(202, 138, 4, 0.15);
+      color: #a16207;
+      border: 1px solid rgba(202, 138, 4, 0.34);
+    }
+    .alert-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid var(--border,#cbd5e1);
+      background-color: var(--card,#ffffff);
+      color: var(--foreground,#0f172a);
+    }
+    .alert-pill-btn:hover {
+      border-color: var(--primary,#2563eb);
+    }
+    .alert-pill-btn.active {
+      border-color: var(--primary,#2563eb);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary,#2563eb) 22%, transparent);
+      font-weight: 700;
+    }
+    .code-block-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      background-color: #0f172a;
+      color: #e2e8f0;
+    }
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background-color: #1e293b;
+      border-bottom: 1px solid #334155;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .code-block-pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      white-space: pre;
+      tab-size: 2;
+    }
+    .btn-copy-code {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .btn-copy-code:hover {
+      opacity: 0.9;
+    }
+    /* 16:9 Top 10 Compact Presentation Table */
+    .slide-16x9-frame {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .slide-16x9-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 11px;
+      line-height: 1.32;
+    }
+    .slide-16x9-table th {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 5px;
+      background: #f1f5f9;
+      color: #334155;
+      border-bottom: 1.5px solid #94a3b8;
+      word-break: break-word;
+    }
+    .slide-16x9-table td {
+      padding: 4px 5px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+      word-break: break-word;
+    }
+    @media print {
+      @page {
+        size: landscape;
+        margin: 6mm;
+      }
+      body.printing-top10-slide > *:not(#top10SlideModalBackdrop) {
+        display: none !important;
+      }
+      body.printing-top10-slide #top10SlideModalBackdrop {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        inset: auto !important;
+      }
+      body.printing-top10-slide #top10SlideModalShell {
+        max-width: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      body.printing-top10-slide .no-print {
+        display: none !important;
+      }
+      body.printing-top10-slide .slide-16x9-frame {
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body.printing-top10-slide .slide-16x9-table {
+        font-size: 9pt !important;
+        line-height: 1.25 !important;
+      }
+      body.printing-top10-slide .slide-16x9-table th {
+        font-size: 9.5pt !important;
+        padding: 3px 4px !important;
+      }
+      body.printing-top10-slide .slide-16x9-table td {
+        padding: 2.5px 4px !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-[var(--background,#f8fafc)] text-[var(--foreground,#0f172a)] min-h-screen">
@@ -478,7 +659,7 @@
         </button>
       </div>
 
-      <div id="filterPanel" class="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-2.5 items-end">
+      <div id="filterPanel" class="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8 gap-2.5 items-end">
         <div class="hidden sm:block">
           <label for="filterMonth" class="block text-xs text-[var(--muted-foreground,#475569)] mb-1">1. 申報月份</label>
           <select id="filterMonth" class="input-field rounded-lg px-2.5 py-1.5 w-full">
@@ -490,6 +671,13 @@
           <label for="filterDept" class="block text-xs text-[var(--muted-foreground,#475569)] mb-1">臨床科別</label>
           <select id="filterDept" class="input-field rounded-lg px-2.5 py-1.5 w-full">
             <option value="ALL">全部科別</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterDrg" class="block text-xs text-[var(--muted-foreground,#475569)] mb-1">DRG 碼（同儕對標）</label>
+          <select id="filterDrg" class="input-field rounded-lg px-2.5 py-1.5 w-full">
+            <option value="ALL">全部 DRG 碼</option>
           </select>
         </div>
 
@@ -535,24 +723,64 @@
         </div>
       </div>
 
-      <!-- Secondary Bar: Point Value Simulator & Active Filter Summary -->
-      <div class="mt-3 pt-3 border-t border-[var(--card-border,#e2e8f0)] flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="text-[var(--muted-foreground,#475569)]">
-            符合條件：<strong id="filteredCountLabel" class="text-[var(--foreground,#0f172a)] tabular-nums">0</strong> 件
-            ／ 總案件：<span id="totalCountLabel" class="tabular-nums">0</span> 件
-          </span>
-          <button id="btnResetFilters" type="button" class="text-[var(--link,#2563eb)] hover:underline cursor-pointer">
-            重設全部篩選
-          </button>
+      <!-- Dynamic Alert Threshold Controls (What-If Parameters) -->
+      <div class="mt-3 pt-3 border-t border-[var(--card-border,#e2e8f0)] space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="badge-primary px-2 py-0.5 rounded-md font-semibold">動態警示門檻調整（What-If）</span>
+            <label for="losThresholdRange" class="text-[var(--muted-foreground,#475569)] flex items-center gap-2">
+              <span>超期天數門檻：</span>
+              <input id="losThresholdRange" type="range" min="0.5" max="5" step="0.5" value="2" class="w-28 accent-[var(--primary,#2563eb)] cursor-pointer" />
+              <span id="losThresholdDisplay" class="font-semibold text-[var(--foreground,#0f172a)] tabular-nums">≥ 2.0 天</span>
+            </label>
+            <label for="lossThresholdRange" class="text-[var(--muted-foreground,#475569)] flex items-center gap-2">
+              <span>高額虧損門檻：</span>
+              <input id="lossThresholdRange" type="range" min="5000" max="50000" step="5000" value="10000" class="w-28 accent-[var(--primary,#2563eb)] cursor-pointer" />
+              <span id="lossThresholdDisplay" class="font-semibold text-[var(--foreground,#0f172a)] tabular-nums">≤ -10,000 點</span>
+            </label>
+            <button id="btnResetThresholds" type="button" class="text-[var(--link,#2563eb)] hover:underline cursor-pointer">
+              恢復預設（2天／1萬點）
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="alertFilterPills" aria-label="動態警示狀態快速篩選">
+            <button type="button" data-alert-filter="both" class="alert-pill-btn">
+              <span>🔴 超期＋高額虧損</span>
+              <span id="alertCntBoth" class="tabular-nums font-semibold">0</span>
+            </button>
+            <button type="button" data-alert-filter="los" class="alert-pill-btn">
+              <span>🟠 超期住院</span>
+              <span id="alertCntLos" class="tabular-nums font-semibold">0</span>
+            </button>
+            <button type="button" data-alert-filter="loss" class="alert-pill-btn">
+              <span>🟡 高額虧損</span>
+              <span id="alertCntLoss" class="tabular-nums font-semibold">0</span>
+            </button>
+            <button type="button" data-alert-filter="normal" class="alert-pill-btn">
+              <span>🟢 正常</span>
+              <span id="alertCntNormal" class="tabular-nums font-semibold">0</span>
+            </button>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-          <label for="pointValueRange" class="text-[var(--muted-foreground,#475569)] flex items-center gap-2">
-            <span>預估健保浮動點值：</span>
-            <input id="pointValueRange" type="range" min="0.80" max="1.00" step="0.01" value="0.90" class="w-24 accent-[var(--primary,#2563eb)] cursor-pointer" />
-            <span id="pointValueDisplay" class="font-semibold text-[var(--foreground,#0f172a)] tabular-nums">0.90 元／點</span>
-          </label>
+        <!-- Secondary Bar: Point Value Simulator & Active Filter Summary -->
+        <div class="pt-2.5 border-t border-[var(--card-border,#e2e8f0)] flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-[var(--muted-foreground,#475569)]">
+              符合條件：<strong id="filteredCountLabel" class="text-[var(--foreground,#0f172a)] tabular-nums">0</strong> 件
+              ／ 總案件：<span id="totalCountLabel" class="tabular-nums">0</span> 件
+            </span>
+            <button id="btnResetFilters" type="button" class="text-[var(--link,#2563eb)] hover:underline cursor-pointer">
+              重設全部篩選
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="pointValueRange" class="text-[var(--muted-foreground,#475569)] flex items-center gap-2">
+              <span>預估健保浮動點值：</span>
+              <input id="pointValueRange" type="range" min="0.80" max="1.00" step="0.01" value="0.90" class="w-24 accent-[var(--primary,#2563eb)] cursor-pointer" />
+              <span id="pointValueDisplay" class="font-semibold text-[var(--foreground,#0f172a)] tabular-nums">0.90 元／點</span>
+            </label>
+          </div>
         </div>
       </div>
     </section>
@@ -567,6 +795,9 @@
       </button>
       <button id="tab-cases" role="tab" aria-selected="false" data-tab="cases" type="button" class="tab-btn border-b-2 px-4 py-2.5 text-sm cursor-pointer">
         個案明細與覆核台帳
+      </button>
+      <button id="tab-powerbi" role="tab" aria-selected="false" data-tab="powerbi" type="button" class="tab-btn border-b-2 px-4 py-2.5 text-sm cursor-pointer">
+        Power BI 串接與實作指南
       </button>
     </nav>
 
@@ -757,14 +988,69 @@
         </div>
       </section>
 
+      <!-- Physician Peer Comparison Combo Chart (Avg Actual Cost Bars + Avg LOS Line + Reference Lines) -->
+      <section class="surface-card rounded-xl p-4 space-y-3" aria-label="主治醫師同儕比較圖">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm sm:text-base font-semibold">主治醫師同儕比較圖（平均實際醫療費用 × 平均住院天數）</h2>
+              <span id="peerChartDrgBadge" class="badge-primary text-xs px-2 py-0.5 rounded-md tabular-nums">全 DRG 對標</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)] mt-0.5">
+              折線與群組直條圖：直條＝平均實際醫療費用（左軸）、折線＝平均住院天數（右軸）；鎖定單一 DRG 時可直觀檢視同儕平均線與 DRG 支付定額參考線，點擊醫師直條可篩選
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs shrink-0">
+            <select id="peerDrgQuickSelect" aria-label="鎖定單一 DRG 同儕對標" class="input-field rounded-lg px-2.5 py-1.5 max-w-[220px]">
+              <option value="ALL">全部 DRG（不鎖定）</option>
+            </select>
+            <select id="peerSortSelect" aria-label="主治醫師排序方式" class="input-field rounded-lg px-2.5 py-1.5">
+              <option value="avgCostDesc">依平均醫療費用（高→低）</option>
+              <option value="avgLosDesc">依平均住院天數（長→短）</option>
+              <option value="countDesc">依收治件數（多→少）</option>
+              <option value="avgLossAsc">依平均總差額（虧損優先）</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg surface-subtle cursor-pointer select-none">
+              <input id="chkPeerAvgLine" type="checkbox" checked class="w-3.5 h-3.5 accent-[var(--primary,#2563eb)] cursor-pointer" />
+              <span>平均費用線</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg surface-subtle cursor-pointer select-none">
+              <input id="chkPeerDrgLine" type="checkbox" checked class="w-3.5 h-3.5 accent-[var(--primary,#2563eb)] cursor-pointer" />
+              <span>DRG 支付定額線</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="physicianPeerChart" class="w-full overflow-x-auto min-h-[320px]"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground,#475569)] pt-1 border-t border-[var(--card-border,#e2e8f0)]">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background: var(--chart-1,#2563eb);"></span>平均實際醫療費用（低於／等於定額）</span>
+            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background: var(--error,#dc2626);"></span>平均實際醫療費用（高於 DRG 定額）</span>
+            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-0.5" style="background: var(--chart-4,#f59e0b);"></span>平均住院天數（天）</span>
+            <span class="flex items-center gap-1.5"><span class="inline-block w-4 h-0.5" style="border-top: 2px dashed #64748b;"></span>同儕平均費用參考線</span>
+            <span class="flex items-center gap-1.5"><span class="inline-block w-4 h-0.5" style="border-top: 2px dashed #16a34a;"></span>DRG 支付定額參考線</span>
+          </div>
+          <span id="peerChartBenchSummary" class="tabular-nums font-medium text-[var(--foreground,#0f172a)]"></span>
+        </div>
+      </section>
+
       <!-- Executive Profit & Loss Analysis Narrative -->
       <section class="surface-card rounded-xl p-4 space-y-3" aria-label="財務盈虧分析說明">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm sm:text-base font-semibold">財務盈虧分析說明與異常重點</h2>
-            <p class="text-xs text-[var(--muted-foreground,#475569)]">依據目前篩選範圍（月份／科別／主治醫師），自動歸納盈虧主因、醫療費用總額與 AI 覆核挽回效益，並依序逐案檢討</p>
+            <h2 id="overviewProfitLossHeading" class="text-sm sm:text-base font-semibold">財務盈虧分析說明與逐案審查表（含動態警示狀態）</h2>
+            <p class="text-xs text-[var(--muted-foreground,#475569)]">依據目前篩選範圍（月份／科別／DRG／主治醫師）與動態警示門檻，依總差額由小到大排序逐案檢討</p>
           </div>
-          <span id="overviewProfitLossBadge" class="badge-success text-xs px-2.5 py-0.5 rounded-md tabular-nums">計算中</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="overviewProfitLossBadge" class="badge-success text-xs px-2.5 py-0.5 rounded-md tabular-nums">計算中</span>
+            <button id="btnOpenTop10Slide" type="button" class="btn-primary text-xs font-medium px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>16:9 虧損 Top 10 簡報／匯出 PDF</span>
+            </button>
+          </div>
         </div>
         <p id="overviewProfitLossNarrative" class="text-xs sm:text-sm text-[var(--foreground,#0f172a)] leading-relaxed surface-subtle rounded-lg p-3"></p>
         <div id="overviewProfitLossHighlights" class="space-y-2.5"></div>
@@ -983,6 +1269,7 @@
                 <th class="py-2.5 px-2.5 font-medium text-right">覆核後點數</th>
                 <th class="py-2.5 px-2.5 font-medium text-right">覆核差異</th>
                 <th class="py-2.5 px-2.5 font-medium text-right">DRG 結餘</th>
+                <th class="py-2.5 px-2.5 font-medium text-center">動態警示狀態</th>
                 <th class="py-2.5 px-2.5 font-medium">盈虧分析說明</th>
               </tr>
             </thead>
@@ -1001,6 +1288,406 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 5: POWER BI IMPLEMENTATION GUIDE & COPY-READY M / DAX TEMPLATES -->
+    <section id="panel-powerbi" class="hidden space-y-4" aria-label="Power BI 串接與實作指南">
+      <!-- Intro Banner -->
+      <div class="surface-card rounded-xl p-4 sm:p-5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-primary text-xs font-semibold px-2 py-0.5 rounded-md">Power BI Desktop 單機免費版適用</span>
+            <span class="badge-success text-xs px-2 py-0.5 rounded-md">含 59 頁 Excel 自動整併 M 範本</span>
+            <span class="badge-warning text-xs px-2 py-0.5 rounded-md">含動態標題 &amp; 警示 DAX</span>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">點右上角「一鍵複製」即可直接貼入 Power BI Desktop</span>
+        </div>
+        <h2 class="text-base sm:text-lg font-bold">將多月份 Excel 報表串接至 Power BI Desktop 完整實作步驟</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] leading-relaxed">
+          依序完成下列 4 個步驟，即可在院內單機版 Power BI Desktop（免付費 Pro／Premium 帳號、資料不離院）完整還原「主治醫師同儕比較圖」、「動態警示門檻滑桿」、「10 欄逐案審查表」，並透過 16:9 無捲軸 Top 10 版面一鍵匯出每月 PDF 簡報。
+        </p>
+      </div>
+
+      <!-- Step 1: Power Query M Language -->
+      <article class="surface-card rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="badge-primary text-xs font-semibold px-2 py-0.5 rounded-md">步驟 1</span>
+            <h3 class="text-sm sm:text-base font-bold inline ml-1.5">一次整併 59 頁多月份 Excel 分頁與 17 項費用前三大耗用拆解（Power Query M）</h3>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">取得資料 &gt; 空白查詢 &gt; 進階編輯器</span>
+        </div>
+        <ol class="text-xs sm:text-sm text-[var(--foreground,#0f172a)] space-y-1.5 leading-relaxed" style="padding-left: 1.25rem; list-style-type: decimal;">
+          <li>開啟 Power BI Desktop，點選 <strong>常用 &gt; 取得資料 &gt; 空白查詢</strong>，再點上方 <strong>進階編輯器</strong>。</li>
+          <li>貼入下方完整 M 語言範本，僅需將第一行檔案路徑改為您院內的多月份 Excel 活頁簿路徑即可。</li>
+          <li>範本會自動略過彙總／目錄頁、辨識民國或西元工作表名稱（如 <code class="font-mono">11402</code>、<code class="font-mono">115/12</code>、<code class="font-mono">2026-12</code>）轉為標準日期、對每個分頁執行 <code class="font-mono">Table.PromoteHeaders</code> 提升第一列標題、過濾病歷號空白與合計列，並同步拆解 <strong>17 項住院醫療費用前三大耗用項目、金額與佔比</strong>。</li>
+          <li>完成後將查詢重新命名為 <strong>DRG事實表</strong>，點選左上角 <strong>關閉並套用</strong>。</li>
+        </ol>
+        <div class="code-block-wrap">
+          <div class="code-block-header">
+            <span>Power Query M 語言完整範本（59 頁自動整併 ＋ 17 項費用前三大耗用拆解）</span>
+            <button type="button" class="btn-copy-code" data-copy-target="codePqMasterM">一鍵複製 M 程式碼</button>
+          </div>
+          <pre id="codePqMasterM" class="code-block-pre">let
+    // 1. 讀取多月份 Excel 活頁簿（請修改為您的實際檔案路徑）
+    檔案路徑 = "C:\DRG報表\TW-DRGs多月份彙總報表.xlsx",
+    來源 = Excel.Workbook(File.Contents(檔案路徑), null, true),
+
+    // 2. 只保留可見的工作表，並排除非月份的目錄／彙總／說明分頁
+    篩選工作表 = Table.SelectRows(來源, each
+        [Kind] = "Sheet"
+        and ([Hidden] = null or [Hidden] = false)
+        and not Text.Contains([Name], "彙總")
+        and not Text.Contains([Name], "總表")
+        and not Text.Contains([Name], "目錄")
+        and not Text.Contains([Name], "說明")
+    ),
+    保留名稱與資料 = Table.SelectColumns(篩選工作表, {"Name", "Data"}),
+
+    // 3. 將分頁名稱（如 11402、114/02、115年12月、2026-12）轉為標準出院年月日期
+    新增出院年月 = Table.AddColumn(保留名稱與資料, "出院年月", each
+        let
+            純數字 = Text.Select(Text.Trim([Name]), {"0".."9"}),
+            長度 = Text.Length(純數字),
+            解析日期 =
+                if 長度 = 5 then
+                    try #date(Number.From(Text.Start(純數字, 3)) + 1911, Number.From(Text.End(純數字, 2)), 1) otherwise null
+                else if 長度 = 4 then
+                    try #date(Number.From(Text.Start(純數字, 3)) + 1911, Number.From(Text.End(純數字, 1)), 1) otherwise null
+                else if 長度 = 6 then
+                    try #date(Number.From(Text.Start(純數字, 4)), Number.From(Text.End(純數字, 2)), 1) otherwise null
+                else null
+        in
+            解析日期,
+        type date
+    ),
+    僅留有效月份頁 = Table.SelectRows(新增出院年月, each [出院年月] &lt;&gt; null),
+
+    // 4. 自動將每個分頁第一列提升為標題，並清除標題前後多餘空白
+    提升標題並清理 = Table.TransformColumns(僅留有效月份頁, {
+        {"Data", each
+            let
+                已提升 = Table.PromoteHeaders(_, [PromoteAllScalars = true]),
+                去空白標題 = Table.TransformColumnNames(已提升, each Text.Trim(_))
+            in
+                去空白標題,
+            type table
+        }
+    }),
+
+    // 5. 動態蒐集所有分頁聯集欄位名稱後一次展開合併（相容 59 頁偶有欄位微調）
+    全部欄位清單 = List.Distinct(List.Combine(List.Transform(提升標題並清理[Data], each Table.ColumnNames(_)))),
+    展開合併 = Table.ExpandTableColumn(提升標題並清理, "Data", 全部欄位清單),
+
+    // 6. 過濾掉病歷號為空白、重複標題列或「合計／小計／總計」雜訊列
+    識別欄名稱 = if List.Contains(全部欄位清單, "病歷號") then "病歷號" else if List.Contains(全部欄位清單, "住院號") then "住院號" else 全部欄位清單{0},
+    移除雜訊列 = Table.SelectRows(展開合併, each
+        let
+            v = try Text.Trim(Text.From(Record.Field(_, 識別欄名稱))) otherwise ""
+        in
+            v &lt;&gt; ""
+            and v &lt;&gt; 識別欄名稱
+            and not Text.Contains(v, "合計")
+            and not Text.Contains(v, "總計")
+            and not Text.Contains(v, "小計")
+    ),
+
+    // 7. 定義健保 17 項住院醫療費用欄位，僅取實際存在的欄位轉為數值（缺欄不報錯）
+    費用17項定義 = {
+        "診察費", "病房費", "管灌飲食費", "檢查費", "放射線診療費",
+        "治療處置費", "手術費", "復健治療費", "血液血漿費", "血液透析費",
+        "麻醉費", "特殊材料費", "藥費", "藥事服務費", "精神科治療費",
+        "注射技術費", "嬰兒費"
+    },
+    存在費用欄 = List.Intersect({費用17項定義, Table.ColumnNames(移除雜訊列)}),
+    費用轉數值 = Table.TransformColumns(
+        移除雜訊列,
+        List.Transform(存在費用欄, each {_, (x) =&gt; try Number.From(x) otherwise 0, type number})
+    ),
+
+    // 8. 確保核心分析數值欄位型別正確（若檔案欄位名稱不同可於此對應調整）
+    核心數值欄 = List.Intersect({
+        {"實際住院天數", "平均住院天數", "實際支付點數", "醫療費用總額", "總申報費用", "總差額", "DRG支付定額", "權重"},
+        Table.ColumnNames(費用轉數值)
+    }),
+    核心轉數值 = Table.TransformColumns(
+        費用轉數值,
+        List.Transform(核心數值欄, each {_, (x) =&gt; try Number.From(x) otherwise 0, type number})
+    ),
+
+    // 9. 針對每筆個案動態拆解 17 項費用合計與前三大耗用（含項目、金額與佔比）
+    新增17項合計 = Table.AddColumn(核心轉數值, "17項費用合計", each
+        List.Sum(List.Transform(存在費用欄, (c) =&gt; Record.Field(_, c))),
+        type number
+    ),
+    新增前三大耗用 = Table.AddColumn(新增17項合計, "前三大費用耗用拆解", each
+        let
+            目前列 = _,
+            項目明細 = List.Transform(存在費用欄, (c) =&gt; [項目 = c, 金額 = Record.Field(目前列, c)]),
+            大於零項目 = List.Select(項目明細, each [金額] &gt; 0),
+            總額 = [17項費用合計],
+            依金額排序 = List.Sort(大於零項目, {{"金額", Order.Descending}}),
+            前三名 = List.FirstN(依金額排序, 3),
+            文字清單 = List.Transform(前三名, (r) =&gt;
+                r[項目] &amp; " " &amp; Number.ToText(r[金額], "#,##0")
+                &amp; " (" &amp; Number.ToText(if 總額 &gt; 0 then r[金額] / 總額 else 0, "0.0%") &amp; ")"
+            )
+        in
+            if List.Count(文字清單) = 0 then "無 17 項明細" else Text.Combine(文字清單, " / "),
+        type text
+    ),
+    新增第一大項目 = Table.AddColumn(新增前三大耗用, "第一大耗用項目", each
+        let
+            目前列 = _,
+            項目明細 = List.Transform(存在費用欄, (c) =&gt; [項目 = c, 金額 = Record.Field(目前列, c)]),
+            大於零項目 = List.Select(項目明細, each [金額] &gt; 0),
+            排序 = List.Sort(大於零項目, {{"金額", Order.Descending}})
+        in
+            if List.Count(排序) = 0 then "無明細" else 排序{0}[項目],
+        type text
+    ),
+    新增民國年月文字 = Table.AddColumn(新增第一大項目, "出院年月(民國)", each
+        Text.From(Date.Year([出院年月]) - 1911) &amp; "年" &amp; Text.PadStart(Text.From(Date.Month([出院年月])), 2, "0") &amp; "月",
+        type text
+    )
+in
+    新增民國年月文字</pre>
+        </div>
+      </article>
+
+      <!-- Step 2: What-If Parameters & Dynamic Alert DAX -->
+      <article class="surface-card rounded-xl p-4 sm:p-5 space-y-3">
+        <div>
+          <span class="badge-primary text-xs font-semibold px-2 py-0.5 rounded-md">步驟 2</span>
+          <h3 class="text-sm sm:text-base font-bold inline ml-1.5">建立「動態警示門檻」滑桿（What-If 參數）與 DAX 異常標記</h3>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="surface-subtle rounded-lg p-3.5 space-y-1.5">
+            <div class="font-semibold text-[var(--foreground,#0f172a)]">建立兩個數值範圍參數（模型 &gt; 新增參數 &gt; 數值範圍）</div>
+            <ul class="space-y-1 text-xs text-[var(--muted-foreground,#475569)]" style="padding-left: 1.15rem; list-style-type: disc;">
+              <li>勾選「將交叉分析篩選器新增至此頁面」，即可像本儀表板頂部一樣拖曳調整：</li>
+              <li><strong class="text-[var(--foreground,#0f172a)]">超期天數門檻</strong>：最小值 <code class="font-mono">0.5</code>、最大值 <code class="font-mono">5</code>、增量 <code class="font-mono">0.5</code>、預設值 <code class="font-mono">2</code>。</li>
+              <li><strong class="text-[var(--foreground,#0f172a)]">高額虧損門檻</strong>：最小值 <code class="font-mono">5000</code>、最大值 <code class="font-mono">50000</code>、增量 <code class="font-mono">5000</code>、預設值 <code class="font-mono">10000</code>。</li>
+            </ul>
+          </div>
+          <div class="surface-subtle rounded-lg p-3.5 space-y-1.5">
+            <div class="font-semibold text-[var(--foreground,#0f172a)]">步驟 3：核心視覺效果與頂部交叉分析篩選器配置</div>
+            <ul class="space-y-1 text-xs text-[var(--muted-foreground,#475569)]" style="padding-left: 1.15rem; list-style-type: disc;">
+              <li><strong class="text-[var(--foreground,#0f172a)]">主治醫師同儕比較圖</strong>：選取「折線與群組直條圖」，X 軸放 <code class="font-mono">主治醫師</code>、直條 Y 軸放 <code class="font-mono">平均實際醫療費用</code>、折線 Y 軸放 <code class="font-mono">平均住院天數</code>；於右側「分析（放大鏡）」新增「平均線」或「DRG支付定額」參考線。</li>
+              <li><strong class="text-[var(--foreground,#0f172a)]">10 欄逐案審查表</strong>：依序放入 10 個審查欄位與 <code class="font-mono">[動態警示狀態]</code>；對「總差額」設條件式格式（負數紅、正數綠）並由小到大排序。</li>
+              <li><strong class="text-[var(--foreground,#0f172a)]">頂部篩選器</strong>：拉出 <code class="font-mono">科別</code>、<code class="font-mono">出院年月</code>、<code class="font-mono">DRG碼</code> 交叉分析篩選器與所有圖表連動。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="code-block-wrap">
+          <div class="code-block-header">
+            <span>DAX 量值：動態警示狀態（驅動 4 級紅／橘／黃／綠燈號）</span>
+            <button type="button" class="btn-copy-code" data-copy-target="codeDaxAlert">一鍵複製 DAX</button>
+          </div>
+          <pre id="codeDaxAlert" class="code-block-pre">動態警示狀態 =
+VAR DiffDays = MAX('DRG事實表'[實際住院天數]) - MAX('DRG事實表'[平均住院天數])
+VAR NetLoss = SUM('DRG事實表'[總差額])
+RETURN
+SWITCH(
+    TRUE(),
+    DiffDays &gt;= '超期天數門檻'[超期天數門檻 值] &amp;&amp; NetLoss &lt;= -'高額虧損門檻'[高額虧損門檻 值], "🔴 超期＋高額虧損",
+    DiffDays &gt;= '超期天數門檻'[超期天數門檻 值], "🟠 超期住院",
+    NetLoss &lt;= -'高額虧損門檻'[高額虧損門檻 值], "🟡 高額虧損",
+    "🟢 正常"
+)</pre>
+        </div>
+      </article>
+
+      <!-- Step 4: Dynamic Title DAX + Free Desktop PDF 16:9 Top 10 Layout -->
+      <article class="surface-card rounded-xl p-4 sm:p-5 space-y-3">
+        <div>
+          <span class="badge-primary text-xs font-semibold px-2 py-0.5 rounded-md">步驟 4</span>
+          <h3 class="text-sm sm:text-base font-bold inline ml-1.5">單機免費版匯出 16:9 無捲軸 PDF 簡報（虧損 Top 10 ＋ 動態標題 DAX）</h3>
+        </div>
+
+        <div class="code-block-wrap">
+          <div class="code-block-header">
+            <span>DAX 量值：簡報動態標題（自動切換「115年12月 胸腔內科 Tw-DRG 虧損 Top 10 審查表」）</span>
+            <button type="button" class="btn-copy-code" data-copy-target="codeDaxDynamicTitle">一鍵複製 DAX</button>
+          </div>
+          <pre id="codeDaxDynamicTitle" class="code-block-pre">簡報動態標題 =
+VAR SelectedDate = SELECTEDVALUE('DRG事實表'[出院年月])
+VAR MonthLabel =
+    IF(
+        NOT ISBLANK(SelectedDate),
+        (YEAR(SelectedDate) - 1911) &amp; "年" &amp; FORMAT(MONTH(SelectedDate), "00") &amp; "月",
+        VAR MinD = MIN('DRG事實表'[出院年月])
+        VAR MaxD = MAX('DRG事實表'[出院年月])
+        RETURN
+            IF(
+                ISBLANK(MinD),
+                "全期間",
+                (YEAR(MinD) - 1911) &amp; "年" &amp; FORMAT(MONTH(MinD), "00") &amp; "月～"
+                &amp; (YEAR(MaxD) - 1911) &amp; "年" &amp; FORMAT(MONTH(MaxD), "00") &amp; "月"
+            )
+    )
+VAR DeptCount = DISTINCTCOUNT('DRG事實表'[科別])
+VAR DeptLabel =
+    SWITCH(
+        TRUE(),
+        NOT ISFILTERED('DRG事實表'[科別]), "全院",
+        HASONEVALUE('DRG事實表'[科別]), SELECTEDVALUE('DRG事實表'[科別]),
+        DeptCount &lt;= 3, CONCATENATEX(VALUES('DRG事實表'[科別]), 'DRG事實表'[科別], "、"),
+        "多科別（" &amp; DeptCount &amp; "科）"
+    )
+VAR DrgLabel =
+    IF(
+        HASONEVALUE('DRG事實表'[DRG碼]),
+        " [" &amp; SELECTEDVALUE('DRG事實表'[DRG碼]) &amp; "]",
+        ""
+    )
+RETURN
+    MonthLabel &amp; " " &amp; DeptLabel &amp; DrgLabel &amp; " Tw-DRG 虧損 Top 10 審查表"</pre>
+        </div>
+
+        <p class="text-xs text-[var(--muted-foreground,#475569)]">
+          <strong>套用方式：</strong>於簡報專用頁頂部放一張「卡片」或「文字方塊」，或在表格的 <em>一般 &gt; 標題 &gt; 文字</em> 點擊 <strong>fx（條件式格式）</strong>，格式樣式選「欄位值」，欄位指向 <code class="font-mono">[簡報動態標題]</code>，以後切換書籤或科別月份時標題就會自動更新。
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+          <!-- Top 10 Filter Setup -->
+          <div class="surface-subtle rounded-lg p-3.5 space-y-2">
+            <div class="font-semibold text-sm text-[var(--foreground,#0f172a)]">一、「虧損 Top 10」雙層篩選設定（避免盈餘混入）</div>
+            <ol class="space-y-1.5 text-[var(--muted-foreground,#475569)] leading-relaxed" style="padding-left: 1.15rem; list-style-type: decimal;">
+              <li>點選 10 欄逐案審查資料表，展開右側 <strong>篩選條件 (Filters)</strong> 窗格。</li>
+              <li><strong class="text-[var(--foreground,#0f172a)]">條件一（只留虧損）</strong>：拖入 <code class="font-mono">總差額</code> → 進階篩選 → <strong>小於 (is less than)</strong> → 輸入 <code class="font-mono">0</code> → 套用篩選。</li>
+              <li><strong class="text-[var(--foreground,#0f172a)]">條件二（取前 10 大虧損）</strong>：選個案唯一識別欄（如 <code class="font-mono">住院號</code>／<code class="font-mono">病歷號</code>）→ 篩選類型選 <strong>前 N 個 (Top N)</strong> → 顯示項目選 <strong>後 (Bottom)</strong>、數字輸入 <code class="font-mono">10</code> → 將 <code class="font-mono">總差額</code> 拖入「依據值 (By value)」→ 套用篩選。</li>
+              <li><strong class="text-[var(--foreground,#0f172a)]">鎖定排序</strong>：點一下表格的 <code class="font-mono">總差額</code> 標題，確認箭頭朝上（由小到大），虧損最嚴重個案固定排第 1 列。</li>
+            </ol>
+          </div>
+
+          <!-- 16:9 No-Scroll Layout Parameters -->
+          <div class="surface-subtle rounded-lg p-3.5 space-y-2">
+            <div class="font-semibold text-sm text-[var(--foreground,#0f172a)]">二、16:9（1280×720）消除捲軸 4 大格式參數</div>
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[var(--border,#cbd5e1)] text-[var(--muted-foreground,#475569)]">
+                  <th class="py-1.5 pr-2 font-medium">設定路徑</th>
+                  <th class="py-1.5 pr-2 font-medium">建議參數</th>
+                  <th class="py-1.5 font-medium">實務作用</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border,#e2e8f0)]">
+                <tr>
+                  <td class="py-1.5 pr-2 font-medium">格線 &gt; 選項 &gt; 列填補</td>
+                  <td class="py-1.5 pr-2 font-mono">1 px ～ 2 px</td>
+                  <td class="py-1.5 text-[var(--muted-foreground,#475569)]">縮減列上下間距，讓 10 列剛好不溢出</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-2 font-medium">值／標頭 &gt; 字型大小</td>
+                  <td class="py-1.5 pr-2 font-mono">標頭 10pt / 內文 9pt</td>
+                  <td class="py-1.5 text-[var(--muted-foreground,#475569)]">兼顧 A4 橫式清晰度與最大資訊量</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-2 font-medium">值／標頭 &gt; 自動換行</td>
+                  <td class="py-1.5 pr-2 font-mono">開啟 (On)</td>
+                  <td class="py-1.5 text-[var(--muted-foreground,#475569)]">長文字自動折行，消除水平捲軸</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-2 font-medium">總計 &gt; 值</td>
+                  <td class="py-1.5 pr-2 font-mono">關閉 (Off)</td>
+                  <td class="py-1.5 text-[var(--muted-foreground,#475569)]">改由頂部 3 張精簡卡片顯示總虧損</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="surface-subtle rounded-lg p-3.5 text-xs space-y-1.5">
+          <div class="font-semibold text-[var(--foreground,#0f172a)]">三、10 欄寬度黃金比例分配（總寬約 1240 px）＆ 每月匯出 10 秒檢核清單</div>
+          <p class="text-[var(--muted-foreground,#475569)] leading-relaxed">
+            <strong>欄寬建議：</strong>窄欄（各 45～80 px，共約 450 px）：序號、實際支付點數、醫療費用總額、總申報費用、總差額、DRG支付定額；中欄（各 130～170 px，共約 450 px）：個案／主治醫師／DRG、占床天數檢討、費用結構檢討；寬欄（約 340 px）：逐案盈虧分析說明（控制在 2～3 行內完整顯示）。
+          </p>
+          <p class="text-[var(--muted-foreground,#475569)] leading-relaxed">
+            <strong>每月匯出 3 步驟：</strong>① 重新整理 Excel 後在右側篩選窗格或書籤選好本月與目標科別（如 <code class="font-mono">11512</code>、胸腔內科） → ② 目視確認表格右側與底部無灰色捲軸 → ③ 點選左上角 <strong>檔案 &gt; 匯出 &gt; 匯出至 PDF</strong> 即可直接投影或寄發月報。
+          </p>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <!-- MODAL 3: 16:9 TOP 10 LOSS PRESENTATION SLIDE & PDF PRINT -->
+  <div id="top10SlideModalBackdrop" class="fixed inset-0 z-50 hidden bg-black/55 flex items-center justify-center p-3 sm:p-5">
+    <div id="top10SlideModalShell" class="surface-card rounded-xl w-full max-w-[1320px] max-h-[94vh] overflow-y-auto p-4 sm:p-5 space-y-3 shadow-2xl">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[var(--card-border,#e2e8f0)] pb-3">
+        <div>
+          <h3 class="text-base font-bold">16:9 虧損 Top 10 簡報預覽（單頁無捲軸・支援列印另存 PDF）</h3>
+          <p class="text-xs text-[var(--muted-foreground,#475569)] mt-0.5">比照 Power BI 單機版 Top 10 雙層篩選（總差額 &lt; 0 ＋ 虧損最嚴重前 10 筆，依總差額由小到大排序），標題與動態警示即時連動</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnPrintTop10Pdf" type="button" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg cursor-pointer">
+            列印／另存橫式 PDF
+          </button>
+          <button id="btnCloseTop10Slide" type="button" class="btn-secondary text-xs px-3 py-2 rounded-lg cursor-pointer">
+            關閉
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable 16:9 Slide Canvas -->
+      <div id="top10PrintSlide" class="slide-16x9-frame space-y-3">
+        <!-- Top Header & 3 Compact KPI Cards (approx 90px) -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-2 border-b-2 border-[#1e293b]">
+          <div class="min-w-0">
+            <h2 id="slideDynamicTitle" class="text-base sm:text-lg font-bold text-[#0f172a] tracking-tight">Tw-DRG 虧損 Top 10 審查表</h2>
+            <p id="slideDynamicSubtitle" class="text-[11px] text-[#475569] mt-0.5"></p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 shrink-0 text-xs">
+            <div class="rounded-lg border border-[#e2e8f0] bg-[#fef2f2] px-3 py-1.5">
+              <div class="text-[10px] text-[#991b1b]">Top 10 總虧損點數</div>
+              <div id="slideKpiTotalLoss" class="text-sm font-bold text-[#dc2626] tabular-nums">0</div>
+            </div>
+            <div class="rounded-lg border border-[#e2e8f0] bg-[#fff7ed] px-3 py-1.5">
+              <div class="text-[10px] text-[#9a3412]">平均超期天數</div>
+              <div id="slideKpiAvgOverLos" class="text-sm font-bold text-[#c2410c] tabular-nums">0.0 天</div>
+            </div>
+            <div class="rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1.5">
+              <div class="text-[10px] text-[#475569]">篩選範圍／件數</div>
+              <div id="slideKpiScope" class="text-sm font-bold text-[#0f172a] tabular-nums">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact 10-Row Golden-Ratio Table -->
+        <div class="overflow-x-auto">
+          <table class="slide-16x9-table">
+            <colgroup>
+              <col style="width: 3.5%;" />
+              <col style="width: 13.5%;" />
+              <col style="width: 6.5%;" />
+              <col style="width: 6.5%;" />
+              <col style="width: 6.5%;" />
+              <col style="width: 7%;" />
+              <col style="width: 6.5%;" />
+              <col style="width: 10.5%;" />
+              <col style="width: 10.5%;" />
+              <col style="width: 8%;" />
+              <col style="width: 21%;" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th class="text-left">序</th>
+                <th class="text-left">個案／主治醫師／DRG</th>
+                <th class="text-right">實際支付</th>
+                <th class="text-right">醫療費用</th>
+                <th class="text-right">總申報費</th>
+                <th class="text-right">總差額</th>
+                <th class="text-right">DRG定額</th>
+                <th class="text-left">占床天數檢討</th>
+                <th class="text-left">費用結構檢討</th>
+                <th class="text-center">動態警示</th>
+                <th class="text-left">逐案盈虧分析說明</th>
+              </tr>
+            </thead>
+            <tbody id="slideTop10TableBody" class="tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- RIGHT DRAWER: CASE DETAIL & 17-ITEM COST BREAKDOWN -->
@@ -1675,14 +2362,23 @@
           month: 'ALL',
           dept: 'ALL',
           selectedDepts: [],
+          drg: 'ALL',
           physician: 'ALL',
           selectedPhysicians: [],
           ccMcc: 'ALL',
           poa: 'ALL',
           readmit: 'ALL',
+          alertStatus: 'ALL',
           search: ''
         },
         pointValue: 0.90,
+        losThreshold: 2.0,
+        lossThreshold: 10000,
+        peerSort: 'avgCostDesc',
+        peerShowAvgLine: true,
+        peerShowDrgLine: true,
+        plSpotlightMode: 'loss',
+        plVisibleLimit: 50,
         activeTab: 'overview',
         trendMode: 'cmi',
         overviewGroupBy: 'dept',
@@ -2000,6 +2696,72 @@
         return rec.pointsAfter - getCost17Total(rec);
       }
 
+      function getTotalDiff(rec) {
+        return (rec.reportedTotalDiff !== null && rec.reportedTotalDiff !== undefined && isFinite(rec.reportedTotalDiff))
+          ? rec.reportedTotalDiff
+          : getNetMargin(rec);
+      }
+
+      function getDrgPaymentBaseline(rec) {
+        return rec.drgFixedPayment > 0 ? rec.drgFixedPayment : rec.pointsAfter;
+      }
+
+      function getDynamicAlertInfo(rec) {
+        const diffDays = getLosDiff(rec);
+        const netLoss = getTotalDiff(rec);
+        const losTh = Number(state.losThreshold) || 2.0;
+        const lossTh = Number(state.lossThreshold) || 10000;
+        if (diffDays >= losTh && netLoss <= -lossTh) {
+          return { code: 'both', label: '🔴 超期＋高額虧損', shortLabel: '🔴 雙重警示', badgeCls: 'badge-error' };
+        }
+        if (diffDays >= losTh) {
+          return { code: 'los', label: '🟠 超期住院', shortLabel: '🟠 超期住院', badgeCls: 'badge-orange' };
+        }
+        if (netLoss <= -lossTh) {
+          return { code: 'loss', label: '🟡 高額虧損', shortLabel: '🟡 高額虧損', badgeCls: 'badge-yellow' };
+        }
+        return { code: 'normal', label: '🟢 正常', shortLabel: '🟢 正常', badgeCls: 'badge-success' };
+      }
+
+      function dynamicAlertBadgeHtml(rec, compact = false) {
+        const info = getDynamicAlertInfo(rec);
+        return `<span class="${info.badgeCls} inline-block px-1.5 py-0.5 rounded text-[11px] font-medium whitespace-nowrap">${compact ? info.shortLabel : info.label}</span>`;
+      }
+
+      function fmtMonthRocTitle(ym) {
+        const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+        if (!m) return String(ym || '');
+        const roc = parseInt(m[1], 10) - 1911;
+        return roc > 0 ? `${roc}年${m[2]}月` : ym;
+      }
+
+      function buildDynamicReportTitle(list, suffix = 'Tw-DRG 虧損 Top 10 審查表') {
+        const f = state.filters;
+        let monthLabel = '全期間';
+        if (f.month && f.month !== 'ALL') {
+          monthLabel = fmtMonthRocTitle(f.month);
+        } else if (list && list.length > 0) {
+          const months = Array.from(new Set(list.map(r => r.month))).sort();
+          if (months.length === 1) monthLabel = fmtMonthRocTitle(months[0]);
+          else if (months.length > 1) monthLabel = `${fmtMonthRocTitle(months[0])}～${fmtMonthRocTitle(months[months.length - 1])}`;
+        }
+
+        const selDepts = f.selectedDepts || [];
+        let deptLabel = '全院';
+        if (selDepts.length === 1) {
+          deptLabel = selDepts[0];
+        } else if (selDepts.length > 1 && selDepts.length <= 3) {
+          deptLabel = selDepts.join('、');
+        } else if (selDepts.length > 3) {
+          deptLabel = `多科別（${selDepts.length}科）`;
+        } else if (f.dept && f.dept !== 'ALL' && f.dept !== '__MULTI__') {
+          deptLabel = f.dept;
+        }
+
+        const drgLabel = (f.drg && f.drg !== 'ALL') ? ` [${f.drg}]` : '';
+        return `${monthLabel} ${deptLabel}${drgLabel} ${suffix}`;
+      }
+
       function syncDeptSelectDisplay() {
         const el = document.getElementById('filterDept');
         if (!el) return;
@@ -2024,6 +2786,7 @@
         state.filters.selectedDepts = clean;
         state.filters.dept = clean.length === 0 ? 'ALL' : (clean.length === 1 ? clean[0] : '__MULTI__');
         syncDeptSelectDisplay();
+        syncDrgDropdown();
         syncPhysicianDropdown();
         state.page = 1;
         renderAll();
@@ -2052,11 +2815,22 @@
         setPhysicianSelection(Array.from(curr));
       }
 
+      function setDrgFilter(drgVal) {
+        state.filters.drg = drgVal || 'ALL';
+        const el1 = document.getElementById('filterDrg');
+        const el2 = document.getElementById('peerDrgQuickSelect');
+        if (el1) el1.value = state.filters.drg;
+        if (el2) el2.value = state.filters.drg;
+        state.page = 1;
+        renderAll();
+      }
+
       function getFilteredRecords(opts = {}) {
         const f = state.filters;
         const q = f.search.trim().toLowerCase();
         const ignoreDept = opts.ignoreSummaryDim && state.overviewGroupBy === 'dept';
         const ignorePhys = opts.ignoreSummaryDim && state.overviewGroupBy === 'physician';
+        const ignoreAlert = Boolean(opts.ignoreAlertStatus);
         const selDepts = f.selectedDepts || [];
         const selPhys = f.selectedPhysicians || [];
 
@@ -2069,6 +2843,7 @@
               return false;
             }
           }
+          if (!opts.ignoreDrg && f.drg !== 'ALL' && r.drgCode !== f.drg) return false;
           if (!ignorePhys) {
             if (selPhys.length > 0) {
               if (!selPhys.includes(r.physician)) return false;
@@ -2079,6 +2854,9 @@
           if (f.ccMcc !== 'ALL' && r.ccMcc !== f.ccMcc) return false;
           if (f.poa !== 'ALL' && r.poaStatus !== f.poa) return false;
           if (f.readmit !== 'ALL' && r.readmit14d !== f.readmit) return false;
+          if (!ignoreAlert && f.alertStatus && f.alertStatus !== 'ALL') {
+            if (getDynamicAlertInfo(r).code !== f.alertStatus) return false;
+          }
           if (q) {
             const hay = `${r.caseId} ${r.drgCode} ${r.drgName} ${r.dept} ${r.physician} ${r.icd} ${r.auditNote} ${r.profitLossNote}`.toLowerCase();
             if (!hay.includes(q)) return false;
@@ -2173,6 +2951,32 @@
       // =========================================================================
       // 5. POPULATE FILTER DROPDOWNS
       // =========================================================================
+      function syncDrgDropdown() {
+        const selDepts = state.filters.selectedDepts || [];
+        const drgMap = new Map();
+        state.records.forEach(r => {
+          if (selDepts.length > 0 && !selDepts.includes(r.dept)) return;
+          if (!drgMap.has(r.drgCode)) drgMap.set(r.drgCode, { code: r.drgCode, name: r.drgName, count: 0 });
+          drgMap.get(r.drgCode).count++;
+        });
+        const entries = Array.from(drgMap.values()).sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
+        if (state.filters.drg !== 'ALL' && !drgMap.has(state.filters.drg)) {
+          state.filters.drg = 'ALL';
+        }
+        const optsHtml = `<option value="ALL">全部 DRG 碼（${entries.length} 項）</option>` +
+          entries.map(d => {
+            const shortName = d.name.length > 14 ? d.name.slice(0, 14) + '…' : d.name;
+            return `<option value="${escapeHtml(d.code)}">${escapeHtml(d.code)} ${escapeHtml(shortName)} (${d.count})</option>`;
+          }).join('');
+        ['filterDrg', 'peerDrgQuickSelect'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.innerHTML = optsHtml;
+            el.value = state.filters.drg;
+          }
+        });
+      }
+
       function syncPhysicianDropdown() {
         const el = document.getElementById('filterPhysician');
         const selDepts = state.filters.selectedDepts || [];
@@ -2233,6 +3037,7 @@
           : (state.filters.selectedDepts.length === 1 ? state.filters.selectedDepts[0] : '__MULTI__');
         fillSelect(document.getElementById('filterDept'), depts, `全部科別（${depts.length} 科）`, state.filters.dept);
         syncDeptSelectDisplay();
+        syncDrgDropdown();
         syncPhysicianDropdown();
 
         // Update stored months badges in Import modal (with one-click per-month delete)
@@ -2261,6 +3066,23 @@
         }
       }
 
+      function updateDynamicAlertSummary() {
+        const baseForAlerts = getFilteredRecords({ ignoreAlertStatus: true });
+        const counts = { both: 0, los: 0, loss: 0, normal: 0 };
+        baseForAlerts.forEach(r => {
+          counts[getDynamicAlertInfo(r).code]++;
+        });
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v.toLocaleString('zh-TW'); };
+        setTxt('alertCntBoth', counts.both);
+        setTxt('alertCntLos', counts.los);
+        setTxt('alertCntLoss', counts.loss);
+        setTxt('alertCntNormal', counts.normal);
+
+        document.querySelectorAll('#alertFilterPills [data-alert-filter]').forEach(btn => {
+          btn.classList.toggle('active', state.filters.alertStatus === btn.dataset.alertFilter);
+        });
+      }
+
       // =========================================================================
       // 6. RENDER OVERVIEW KPIs & CHARTS
       // =========================================================================
@@ -2268,6 +3090,7 @@
         const emptyBanner = document.getElementById('emptyStateBanner');
         if (emptyBanner) emptyBanner.classList.toggle('hidden', state.records.length > 0);
 
+        updateDynamicAlertSummary();
         const filtered = getFilteredRecords();
         document.getElementById('filteredCountLabel').textContent = filtered.length.toLocaleString('zh-TW');
         document.getElementById('totalCountLabel').textContent = state.records.length.toLocaleString('zh-TW');
@@ -2275,17 +3098,270 @@
         renderKpis(filtered);
         renderMonthlyTrendChart();
         renderQuadrantChart(filtered);
+        renderPhysicianPeerChart(filtered);
         renderProfitLossSummary(filtered);
         renderDeptSummaryTable(filtered);
         renderQualityTab(filtered);
         renderCasesTable(filtered);
+
+        const slideModal = document.getElementById('top10SlideModalBackdrop');
+        if (slideModal && !slideModal.classList.contains('hidden')) {
+          renderTop10SlideModal();
+        }
+      }
+
+      // Physician Peer Comparison Combo Chart (Avg Actual Medical Cost Bars + Avg LOS Line + Reference Lines)
+      function renderPhysicianPeerChart(list) {
+        const container = document.getElementById('physicianPeerChart');
+        const badgeEl = document.getElementById('peerChartDrgBadge');
+        const benchEl = document.getElementById('peerChartBenchSummary');
+        if (!container) return;
+
+        const lockedDrg = state.filters.drg && state.filters.drg !== 'ALL';
+        if (badgeEl) {
+          if (lockedDrg) {
+            const sampleRec = list.find(r => r.drgCode === state.filters.drg) || state.records.find(r => r.drgCode === state.filters.drg);
+            badgeEl.textContent = sampleRec ? `鎖定 DRG ${sampleRec.drgCode}｜${sampleRec.drgName}` : `鎖定 DRG ${state.filters.drg}`;
+            badgeEl.className = 'badge-warning text-xs px-2 py-0.5 rounded-md tabular-nums';
+          } else {
+            badgeEl.textContent = '全 DRG 同儕對標（可在右側鎖定單一 DRG）';
+            badgeEl.className = 'badge-primary text-xs px-2 py-0.5 rounded-md tabular-nums';
+          }
+        }
+
+        if (list.length === 0) {
+          container.innerHTML = `<div class="h-[300px] flex items-center justify-center text-xs text-[var(--muted-foreground,#475569)]">目前篩選條件無主治醫師對標資料（請先匯入 Excel 或放寬篩選條件）</div>`;
+          if (benchEl) benchEl.textContent = '';
+          return;
+        }
+
+        const byPhys = {};
+        let grandCostSum = 0;
+        let grandDrgPaySum = 0;
+        let grandLosSum = 0;
+        list.forEach(r => {
+          const cost = r.reportedTotalCost > 0 ? r.reportedTotalCost : getCost17Total(r);
+          const drgPay = getDrgPaymentBaseline(r);
+          const diff = getTotalDiff(r);
+          const alertCode = getDynamicAlertInfo(r).code;
+
+          grandCostSum += cost;
+          grandDrgPaySum += drgPay;
+          grandLosSum += r.actualLos;
+
+          if (!byPhys[r.physician]) {
+            byPhys[r.physician] = {
+              physician: r.physician,
+              dept: r.dept,
+              count: 0,
+              costSum: 0,
+              drgPaySum: 0,
+              diffSum: 0,
+              losSum: 0,
+              gmlosSum: 0,
+              alertBoth: 0,
+              alertLos: 0,
+              alertLoss: 0
+            };
+          }
+          const g = byPhys[r.physician];
+          g.count++;
+          g.costSum += cost;
+          g.drgPaySum += drgPay;
+          g.diffSum += diff;
+          g.losSum += r.actualLos;
+          g.gmlosSum += r.gmlos;
+          if (alertCode === 'both') g.alertBoth++;
+          else if (alertCode === 'los') g.alertLos++;
+          else if (alertCode === 'loss') g.alertLoss++;
+        });
+
+        const peerAvgCost = grandCostSum / list.length;
+        const peerAvgDrgPay = grandDrgPaySum / list.length;
+        const peerAvgLos = grandLosSum / list.length;
+
+        const items = Object.values(byPhys).map(g => ({
+          ...g,
+          avgCost: g.costSum / g.count,
+          avgDrgPay: g.drgPaySum / g.count,
+          avgDiff: g.diffSum / g.count,
+          avgLos: g.losSum / g.count,
+          avgGmlos: g.gmlosSum / g.count
+        }));
+
+        switch (state.peerSort) {
+          case 'avgLosDesc':
+            items.sort((a, b) => b.avgLos - a.avgLos || b.avgCost - a.avgCost);
+            break;
+          case 'countDesc':
+            items.sort((a, b) => b.count - a.count || b.avgCost - a.avgCost);
+            break;
+          case 'avgLossAsc':
+            items.sort((a, b) => a.avgDiff - b.avgDiff);
+            break;
+          default:
+            items.sort((a, b) => b.avgCost - a.avgCost);
+        }
+
+        if (benchEl) {
+          benchEl.textContent = `同儕基準（${items.length} 位醫師／${list.length} 件）：平均醫療費用 ${fmtInt(peerAvgCost)} 點｜平均 DRG 定額 ${fmtInt(peerAvgDrgPay)} 點｜平均住院 ${peerAvgLos.toFixed(1)} 天`;
+        }
+
+        const selectedPhysSet = new Set(state.filters.selectedPhysicians || []);
+        const width = Math.max(680, items.length * 88 + 150);
+        const height = 320;
+        const pad = { top: 34, right: 64, bottom: 54, left: 68 };
+        const plotW = width - pad.left - pad.right;
+        const plotH = height - pad.top - pad.bottom;
+
+        const maxCostCandidates = items.map(d => d.avgCost);
+        if (state.peerShowAvgLine) maxCostCandidates.push(peerAvgCost);
+        if (state.peerShowDrgLine) maxCostCandidates.push(peerAvgDrgPay);
+        const maxCost = Math.max(...maxCostCandidates, 10000) * 1.18;
+
+        const maxLos = Math.max(...items.map(d => d.avgLos), peerAvgLos, 4) * 1.25;
+        const minLos = 0;
+
+        const yCost = v => pad.top + plotH - (v / maxCost) * plotH;
+        const yLos = v => pad.top + plotH - ((v - minLos) / (maxLos - minLos)) * plotH;
+
+        const xStep = plotW / items.length;
+        const barW = Math.min(36, Math.max(18, xStep * 0.44));
+
+        // Gridlines & dual Y-axes
+        let gridHtml = '';
+        for (let i = 0; i <= 4; i++) {
+          const y = pad.top + (plotH / 4) * i;
+          const costTick = maxCost * (1 - i / 4);
+          const losTick = maxLos * (1 - i / 4);
+          gridHtml += `
+            <line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${width - pad.right}" y2="${y.toFixed(1)}" stroke="var(--card-border,#e2e8f0)" stroke-dasharray="${i === 4 ? '' : '3,3'}" />
+            <text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--muted-foreground,#475569)" font-size="11">${fmtCompact(costTick)}</text>
+            <text x="${width - pad.right + 8}" y="${(y + 4).toFixed(1)}" text-anchor="start" fill="var(--chart-4,#f59e0b)" font-size="11">${losTick.toFixed(1)}天</text>
+          `;
+        }
+
+        // Axis titles
+        const axisLabelsHtml = `
+          <text x="${pad.left}" y="${pad.top - 14}" text-anchor="start" fill="var(--muted-foreground,#475569)" font-size="11" font-weight="600">平均實際醫療費用（點）</text>
+          <text x="${width - pad.right}" y="${pad.top - 14}" text-anchor="end" fill="var(--chart-4,#f59e0b)" font-size="11" font-weight="600">平均住院天數（天）</text>
+        `;
+
+        // Bars & Line Points (with collision-avoidant value labels)
+        let barsHtml = '';
+        const linePts = [];
+        items.forEach((d, idx) => {
+          const cx = pad.left + xStep * idx + xStep / 2;
+          const bx = cx - barW / 2;
+          const by = yCost(d.avgCost);
+          const bh = Math.max(2, pad.top + plotH - by);
+          const ly = yLos(d.avgLos);
+
+          const isOverBudget = d.avgCost > d.avgDrgPay;
+          const isSelected = selectedPhysSet.has(d.physician);
+          const barFill = isOverBudget ? 'var(--error,#dc2626)' : 'var(--chart-1,#2563eb)';
+          const shortName = d.physician.replace(/\s*醫師$/, '');
+          const displayName = shortName.length > 6 ? shortName.slice(0, 6) + '…' : shortName;
+
+          const barTopLabelY = Math.max(pad.top + 10, by - 5);
+          const losNearBarTop = Math.abs((ly - 9) - barTopLabelY) < 18 || Math.abs(ly - by) < 16;
+          const putCostInsideBar = losNearBarTop && bh >= 28;
+          const costLabelY = putCostInsideBar ? by + 14 : barTopLabelY;
+          const costLabelFill = putCostInsideBar ? '#ffffff' : (isOverBudget ? 'var(--error,#dc2626)' : 'var(--foreground,#0f172a)');
+
+          linePts.push({ x: cx, y: ly, by, costLabelY, d });
+
+          barsHtml += `
+            <g class="peer-bar-group cursor-pointer" data-peer-phys="${escapeHtml(d.physician)}" data-peer-idx="${idx}">
+              ${isSelected ? `<rect x="${(cx - xStep * 0.44).toFixed(1)}" y="${pad.top}" width="${(xStep * 0.88).toFixed(1)}" height="${plotH}" rx="6" fill="var(--primary,#2563eb)" fill-opacity="0.09" />` : ''}
+              <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${barFill}" fill-opacity="${selectedPhysSet.size === 0 || isSelected ? 0.86 : 0.35}" />
+              <text x="${cx.toFixed(1)}" y="${costLabelY.toFixed(1)}" text-anchor="middle" fill="${costLabelFill}" font-size="10.5" font-weight="700">${fmtCompact(d.avgCost)}</text>
+              <text x="${cx.toFixed(1)}" y="${height - 28}" text-anchor="middle" fill="${isSelected ? 'var(--primary,#2563eb)' : 'var(--foreground,#0f172a)'}" font-size="11.5" font-weight="${isSelected ? '700' : '600'}">${escapeHtml(displayName)}</text>
+              <text x="${cx.toFixed(1)}" y="${height - 12}" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="10.5">(${d.count}件)</text>
+            </g>
+          `;
+        });
+
+        // Reference Lines (Peer Avg Cost & DRG Payment Baseline)
+        let refLinesHtml = '';
+        const yAvgCost = yCost(peerAvgCost);
+        const yDrgPay = yCost(peerAvgDrgPay);
+        const labelsClose = state.peerShowAvgLine && state.peerShowDrgLine && Math.abs(yAvgCost - yDrgPay) < 18;
+
+        if (state.peerShowAvgLine) {
+          const avgLabelY = labelsClose && yAvgCost >= yDrgPay ? yAvgCost + 13 : yAvgCost - 5;
+          refLinesHtml += `
+            <line x1="${pad.left}" y1="${yAvgCost.toFixed(1)}" x2="${width - pad.right}" y2="${yAvgCost.toFixed(1)}" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4" pointer-events="none" />
+            <text x="${width - pad.right - 4}" y="${avgLabelY.toFixed(1)}" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700" paint-order="stroke" stroke="var(--card,#ffffff)" stroke-width="3" pointer-events="none">平均費用 ${fmtCompact(peerAvgCost)}</text>
+          `;
+        }
+        if (state.peerShowDrgLine) {
+          const drgLabelY = labelsClose && yDrgPay > yAvgCost ? yDrgPay + 13 : yDrgPay - 5;
+          refLinesHtml += `
+            <line x1="${pad.left}" y1="${yDrgPay.toFixed(1)}" x2="${width - pad.right}" y2="${yDrgPay.toFixed(1)}" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,3" pointer-events="none" />
+            <text x="${pad.left + 6}" y="${drgLabelY.toFixed(1)}" text-anchor="start" fill="#15803d" font-size="10.5" font-weight="700" paint-order="stroke" stroke="var(--card,#ffffff)" stroke-width="3" pointer-events="none">DRG 支付定額 ${fmtCompact(peerAvgDrgPay)}</text>
+          `;
+        }
+
+        const linePath = linePts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        const lineDotsHtml = linePts.map(p => {
+          const aboveY = p.y - 10;
+          const useBelow = Math.abs(aboveY - p.costLabelY) < 15 && (p.y + 17) < (pad.top + plotH - 4);
+          const losLabelY = useBelow ? p.y + 17 : aboveY;
+          return `
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="var(--card,#ffffff)" stroke="var(--chart-4,#f59e0b)" stroke-width="2.5" pointer-events="none" />
+            <text x="${p.x.toFixed(1)}" y="${losLabelY.toFixed(1)}" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="700" paint-order="stroke" stroke="var(--card,#ffffff)" stroke-width="3.5" pointer-events="none">${p.d.avgLos.toFixed(1)}天</text>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto min-w-[520px]" role="img" aria-label="主治醫師同儕比較折線與直條圖">
+            ${gridHtml}
+            ${axisLabelsHtml}
+            ${barsHtml}
+            ${refLinesHtml}
+            ${linePts.length > 1 ? `<path d="${linePath}" fill="none" stroke="var(--chart-4,#f59e0b)" stroke-width="2.5" stroke-linejoin="round" pointer-events="none" />` : ''}
+            ${lineDotsHtml}
+          </svg>
+        `;
+
+        container.querySelectorAll('.peer-bar-group').forEach(g => {
+          const item = items[Number(g.dataset.peerIdx)];
+          g.addEventListener('mouseenter', evt => {
+            if (!item) return;
+            const vsPeerCost = item.avgCost - peerAvgCost;
+            const losDiffAvg = item.avgLos - item.avgGmlos;
+            showTooltip(evt, `
+              <div class="font-semibold mb-1">${escapeHtml(item.physician)}（${escapeHtml(item.dept)}｜${item.count} 件）</div>
+              <div class="space-y-0.5 tabular-nums">
+                <div>平均實際醫療費用：<strong>${fmtInt(item.avgCost)}</strong> 點</div>
+                <div style="color:${vsPeerCost > 0 ? 'var(--error,#dc2626)' : 'var(--success,#16a34a)'}">與同儕平均相比：${fmtSignedInt(vsPeerCost)} 點</div>
+                <div>平均 DRG 支付定額：${fmtInt(item.avgDrgPay)} 點</div>
+                <div style="color:${item.avgDiff >= 0 ? 'var(--success,#16a34a)' : 'var(--error,#dc2626)'}">件均總差額：<strong>${fmtSignedInt(item.avgDiff)}</strong> 點</div>
+                <div>平均住院天數：<strong>${item.avgLos.toFixed(1)}</strong> 天（GMLOS ${item.avgGmlos.toFixed(1)} 天，${fmtSignedDec(losDiffAvg, 1)} 天）</div>
+                <div class="pt-1 border-t border-[var(--card-border,#e2e8f0)] text-[11px]">動態警示：🔴 ${item.alertBoth}｜🟠 ${item.alertLos}｜🟡 ${item.alertLoss}</div>
+              </div>
+              <div class="text-[var(--muted-foreground,#475569)] mt-1">點一下切換篩選此主治醫師</div>
+            `);
+          });
+          g.addEventListener('mousemove', moveTooltip);
+          g.addEventListener('mouseleave', hideTooltip);
+          g.addEventListener('click', () => togglePhysicianFilter(g.dataset.peerPhys));
+        });
       }
 
       function renderProfitLossSummary(list) {
+        const headingEl = document.getElementById('overviewProfitLossHeading');
         const summaryEl = document.getElementById('overviewProfitLossNarrative');
         const badgeEl = document.getElementById('overviewProfitLossBadge');
         const highlightsEl = document.getElementById('overviewProfitLossHighlights');
         if (!summaryEl || !highlightsEl) return;
+
+        if (headingEl) {
+          headingEl.textContent = list.length > 0
+            ? buildDynamicReportTitle(list, state.plSpotlightMode === 'top10' ? 'Tw-DRG 虧損 Top 10 審查表' : 'Tw-DRG 逐案盈虧與動態警示審查表')
+            : '財務盈虧分析說明與逐案審查表（含動態警示狀態）';
+        }
 
         if (list.length === 0) {
           if (badgeEl) {
@@ -2297,15 +3373,19 @@
           return;
         }
 
-        const profitCases = list.filter(r => getNetMargin(r) >= 0);
-        const lossCases = list.filter(r => getNetMargin(r) < 0);
+        const profitCases = list.filter(r => getTotalDiff(r) >= 0);
+        const lossCases = list.filter(r => getTotalDiff(r) < 0);
         const totalAfter = list.reduce((s, r) => s + r.pointsAfter, 0);
         const totalBefore = list.reduce((s, r) => s + r.pointsBefore, 0);
         const totalCostAll = list.reduce((s, r) => s + getCost17Total(r), 0);
-        const netMargin = totalAfter - totalCostAll;
+        const netMargin = list.reduce((s, r) => s + getTotalDiff(r), 0);
         const marginPct = totalAfter > 0 ? (netMargin / totalAfter) * 100 : 0;
         const auditGain = totalAfter - totalBefore;
         const turnedProfitCnt = list.filter(r => (r.pointsBefore - getCost17Total(r)) < 0 && getNetMargin(r) >= 0).length;
+
+        const alertBothCnt = list.filter(r => getDynamicAlertInfo(r).code === 'both').length;
+        const alertLosCnt = list.filter(r => getDynamicAlertInfo(r).code === 'los').length;
+        const alertLossCnt = list.filter(r => getDynamicAlertInfo(r).code === 'loss').length;
 
         const targetPool = lossCases.length > 0 ? lossCases : list;
         const poolTotalCost = targetPool.reduce((s, r) => s + getCost17Total(r), 0);
@@ -2335,46 +3415,52 @@
         const twdMargin = netMargin * state.pointValue;
         let lossSentence = '';
         if (lossCases.length > 0) {
-          lossSentence = `虧損案件共 ${lossCases.length} 件，平均住院日較 GMLOS ${lossAvgLosDiff >= 0 ? '超標 ' + fmtSignedDec(lossAvgLosDiff, 1) : '縮短 ' + lossAvgLosDiff.toFixed(1)} 天，虧損組醫療費用總額合計 ${fmtInt(poolTotalCost)} 點（件均 ${fmtInt(poolAvgCost)} 點${topDeptDesc ? `，${topDeptDesc}` : ''}），建議依下方清單逐案檢討占床天數與費用結構。`;
+          lossSentence = `虧損案件共 ${lossCases.length} 件，平均住院日較 GMLOS ${lossAvgLosDiff >= 0 ? '超標 ' + fmtSignedDec(lossAvgLosDiff, 1) : '縮短 ' + lossAvgLosDiff.toFixed(1)} 天，虧損組醫療費用總額合計 ${fmtInt(poolTotalCost)} 點（件均 ${fmtInt(poolAvgCost)} 點${topDeptDesc ? `，${topDeptDesc}` : ''}）。依現行門檻（超期 ≥ ${state.losThreshold.toFixed(1)} 天、高額虧損 ≤ -${fmtInt(state.lossThreshold)} 點），共觸發 🔴 雙重警示 ${alertBothCnt} 件、🟠 超期住院 ${alertLosCnt} 件、🟡 高額虧損 ${alertLossCnt} 件。`;
         } else {
           lossSentence = `目前篩選範圍內全數案件皆維持正向結餘，醫療費用總額合計 ${fmtInt(totalCostAll)} 點（件均 ${fmtInt(poolAvgCost)} 點），整體費用控管表現良好。`;
         }
 
         const narrativeParts = [
-          `目前篩選共 ${list.length} 件，整體 DRG 淨結餘為 ${fmtSignedInt(netMargin)} 點（依點值 ${state.pointValue.toFixed(2)} 換算約 NT$ ${fmtSignedInt(twdMargin)}，盈餘率 ${((profitCases.length / list.length) * 100).toFixed(1)}%）。`,
+          `目前篩選共 ${list.length} 件，整體 DRG 總差額為 ${fmtSignedInt(netMargin)} 點（依點值 ${state.pointValue.toFixed(2)} 換算約 NT$ ${fmtSignedInt(twdMargin)}，盈餘率 ${((profitCases.length / list.length) * 100).toFixed(1)}%）。`,
           auditGain > 0
-            ? `經 AI 輔助編碼與疾分覆核後淨追回 ${fmtSignedInt(auditGain)} 點${turnedProfitCnt > 0 ? `，成功協助 ${turnedProfitCnt} 件個案轉虧為盈` : ''}。`
+            ? `經疾分覆核後淨追回 ${fmtSignedInt(auditGain)} 點${turnedProfitCnt > 0 ? `，成功協助 ${turnedProfitCnt} 件個案轉虧為盈` : ''}。`
             : '覆核前後點數持平。',
           lossSentence
         ];
         summaryEl.textContent = narrativeParts.join('');
 
-        // Sequential case-by-case review list (ordered by highest loss first, ALL cases accessible)
-        const mode = (state.plSpotlightMode === 'all' || lossCases.length === 0) ? 'all' : 'loss';
-        const orderedCases = (mode === 'loss'
-          ? lossCases.slice().sort((a, b) => getNetMargin(a) - getNetMargin(b))
-          : list.slice().sort((a, b) => getNetMargin(a) - getNetMargin(b))
-        );
-        const visibleLimit = state.plVisibleLimit || 50;
+        // Sequential case-by-case review list (ordered by totalDiff ascending: worst loss first)
+        let mode = state.plSpotlightMode || 'loss';
+        if (lossCases.length === 0 && mode !== 'all') mode = 'all';
+
+        let orderedCases;
+        if (mode === 'top10') {
+          orderedCases = lossCases.slice().sort((a, b) => getTotalDiff(a) - getTotalDiff(b)).slice(0, 10);
+        } else if (mode === 'loss') {
+          orderedCases = lossCases.slice().sort((a, b) => getTotalDiff(a) - getTotalDiff(b));
+        } else {
+          orderedCases = list.slice().sort((a, b) => getTotalDiff(a) - getTotalDiff(b));
+        }
+
+        const visibleLimit = mode === 'top10' ? 10 : (state.plVisibleLimit || 50);
         const shownCases = orderedCases.slice(0, visibleLimit);
         const remainingCount = Math.max(0, orderedCases.length - shownCases.length);
 
-        const listTitle = mode === 'loss'
-          ? `高虧損個案依序逐一檢討（共 ${orderedCases.length.toLocaleString('zh-TW')} 件・依虧損由高至低排序）`
-          : `全部個案依序逐一檢討（共 ${orderedCases.length.toLocaleString('zh-TW')} 件・依結餘由低至高排序）`;
+        const listTitle = mode === 'top10'
+          ? `虧損 Top ${orderedCases.length} 簡報清單（總差額 < 0 且依總差額由小到大排序）`
+          : (mode === 'loss'
+            ? `高虧損個案依序逐一檢討（共 ${orderedCases.length.toLocaleString('zh-TW')} 件・依總差額由小到大排序）`
+            : `全部個案依序逐一檢討（共 ${orderedCases.length.toLocaleString('zh-TW')} 件・依總差額由小到大排序）`);
 
         const rowsHtml = shownCases.map((r, idx) => {
-          const m = getNetMargin(r);
-          const totalDiffVal = (r.reportedTotalDiff !== null && r.reportedTotalDiff !== undefined && isFinite(r.reportedTotalDiff))
-            ? r.reportedTotalDiff
-            : m;
+          const totalDiffVal = getTotalDiff(r);
           const isDiffProfit = totalDiffVal >= 0;
           const losDiff = getLosDiff(r);
           const totalCost = getCost17Total(r);
           const medTotalDisplay = r.reportedTotalCost > 0 ? r.reportedTotalCost : totalCost;
           const claimedDisplay = r.totalClaimedCost > 0 ? fmtInt(r.totalClaimedCost) : '—';
           const drgFixedDisplay = r.drgFixedPayment > 0 ? fmtInt(r.drgFixedPayment) : '—';
-          const marginPctCase = r.pointsAfter > 0 ? (m / r.pointsAfter) * 100 : 0;
+          const marginPctCase = r.pointsAfter > 0 ? (totalDiffVal / r.pointsAfter) * 100 : 0;
           const costRatioPct = r.pointsAfter > 0 ? (medTotalDisplay / r.pointsAfter) * 100 : 0;
           const dailyCost = r.actualLos > 0 ? medTotalDisplay / r.actualLos : medTotalDisplay;
           const ratioCls = costRatioPct > 100 ? 'badge-error' : 'badge-success';
@@ -2387,8 +3473,8 @@
             <div class="text-[11px] text-[var(--muted-foreground,#475569)] tabular-nums mt-0.5">日均醫療費用：${fmtInt(dailyCost)} 點／天</div>
           `;
 
-          const losBadgeCls = losDiff > 0.5 ? 'badge-error' : (losDiff < 0 ? 'badge-success' : 'badge-neutral');
-          const losStatusTxt = losDiff > 0.5 ? `超標 ${fmtSignedDec(losDiff, 1)} 天` : (losDiff < 0 ? `縮短 ${Math.abs(losDiff).toFixed(1)} 天` : `持平 ${fmtSignedDec(losDiff, 1)} 天`);
+          const losBadgeCls = losDiff >= state.losThreshold ? 'badge-error' : (losDiff > 0.5 ? 'badge-warning' : (losDiff < 0 ? 'badge-success' : 'badge-neutral'));
+          const losStatusTxt = losDiff > 0 ? `超標 ${fmtSignedDec(losDiff, 1)} 天` : (losDiff < 0 ? `縮短 ${Math.abs(losDiff).toFixed(1)} 天` : `持平 ${fmtSignedDec(losDiff, 1)} 天`);
 
           return `
             <tr class="data-row cursor-pointer" data-pl-open="${escapeHtml(r.id)}">
@@ -2427,6 +3513,9 @@
               <td class="py-2.5 px-2.5" style="min-width:190px;">
                 ${costStructureHtml}
               </td>
+              <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
+                ${dynamicAlertBadgeHtml(r)}
+              </td>
               <td class="py-2.5 px-2.5 text-xs text-[var(--foreground,#0f172a)] leading-relaxed max-w-[260px]">
                 ${escapeHtml(r.profitLossNote)}
               </td>
@@ -2439,6 +3528,9 @@
             <div class="text-xs font-semibold text-[var(--foreground,#0f172a)]">${listTitle}</div>
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <div class="flex items-center gap-1 bg-[var(--content,#f1f5f9)] p-1 rounded-lg border border-[var(--card-border,#e2e8f0)]">
+                <button type="button" data-pl-mode="top10" class="px-2.5 py-1 rounded-md font-medium cursor-pointer ${mode === 'top10' ? 'bg-[var(--card,#ffffff)] text-[var(--foreground,#0f172a)] border border-[var(--border,#cbd5e1)]' : 'text-[var(--muted-foreground,#475569)]'}">
+                  虧損 Top 10 (${Math.min(10, lossCases.length)})
+                </button>
                 <button type="button" data-pl-mode="loss" class="px-2.5 py-1 rounded-md font-medium cursor-pointer ${mode === 'loss' ? 'bg-[var(--card,#ffffff)] text-[var(--foreground,#0f172a)] border border-[var(--border,#cbd5e1)]' : 'text-[var(--muted-foreground,#475569)]'}">
                   只看虧損個案 (${lossCases.length})
                 </button>
@@ -2457,10 +3549,11 @@
                   <th class="py-2 px-2.5 font-medium text-right">實際支付點數</th>
                   <th class="py-2 px-2.5 font-medium text-right">醫療費用總額</th>
                   <th class="py-2 px-2.5 font-medium text-right">總申報費用</th>
-                  <th class="py-2 px-2.5 font-medium text-right">總差額</th>
+                  <th class="py-2 px-2.5 font-medium text-right">總差額 ▲</th>
                   <th class="py-2 px-2.5 font-medium text-right">DRG支付定額</th>
                   <th class="py-2 px-2.5 font-medium">占床天數檢討</th>
                   <th class="py-2 px-2.5 font-medium">費用結構檢討</th>
+                  <th class="py-2 px-2.5 font-medium text-center">動態警示狀態</th>
                   <th class="py-2 px-2.5 font-medium">逐案盈虧分析說明</th>
                 </tr>
               </thead>
@@ -2502,6 +3595,86 @@
         highlightsEl.querySelectorAll('[data-pl-open]').forEach(el => {
           el.addEventListener('click', () => openCaseDrawer(el.dataset.plOpen));
         });
+      }
+
+      function renderTop10SlideModal() {
+        const list = getFilteredRecords();
+        const lossTop10 = list
+          .filter(r => getTotalDiff(r) < 0)
+          .sort((a, b) => getTotalDiff(a) - getTotalDiff(b))
+          .slice(0, 10);
+
+        const titleEl = document.getElementById('slideDynamicTitle');
+        const subEl = document.getElementById('slideDynamicSubtitle');
+        const totalLossEl = document.getElementById('slideKpiTotalLoss');
+        const avgOverEl = document.getElementById('slideKpiAvgOverLos');
+        const scopeEl = document.getElementById('slideKpiScope');
+        const tbody = document.getElementById('slideTop10TableBody');
+        if (!tbody) return;
+
+        if (titleEl) titleEl.textContent = buildDynamicReportTitle(list, 'Tw-DRG 虧損 Top 10 審查表');
+        if (subEl) {
+          subEl.textContent = `篩選規則：總差額 < 0 取虧損前 10 筆（由小到大排序）｜動態警示門檻：超期 ≥ ${state.losThreshold.toFixed(1)} 天、高額虧損 ≤ -${fmtInt(state.lossThreshold)} 點`;
+        }
+
+        const totalLossSum = lossTop10.reduce((s, r) => s + getTotalDiff(r), 0);
+        const avgOverLos = lossTop10.length
+          ? lossTop10.reduce((s, r) => s + getLosDiff(r), 0) / lossTop10.length
+          : 0;
+
+        if (totalLossEl) totalLossEl.textContent = `${fmtSignedInt(totalLossSum)} 點`;
+        if (avgOverEl) avgOverEl.textContent = `${fmtSignedDec(avgOverLos, 1)} 天`;
+        if (scopeEl) scopeEl.textContent = `${lossTop10.length} 筆（母體 ${list.length} 件）`;
+
+        if (lossTop10.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-[#64748b]">目前篩選條件下無虧損個案（總差額皆 ≥ 0），無須列印虧損 Top 10 審查表。</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = lossTop10.map((r, idx) => {
+          const totalDiffVal = getTotalDiff(r);
+          const losDiff = getLosDiff(r);
+          const medTotalDisplay = r.reportedTotalCost > 0 ? r.reportedTotalCost : getCost17Total(r);
+          const claimedDisplay = r.totalClaimedCost > 0 ? fmtInt(r.totalClaimedCost) : '—';
+          const drgFixedDisplay = r.drgFixedPayment > 0 ? fmtInt(r.drgFixedPayment) : '—';
+          const costRatioPct = r.pointsAfter > 0 ? (medTotalDisplay / r.pointsAfter) * 100 : 0;
+          const dailyCost = r.actualLos > 0 ? medTotalDisplay / r.actualLos : medTotalDisplay;
+          return `
+            <tr>
+              <td class="font-mono font-semibold text-[#475569]">#${idx + 1}</td>
+              <td>
+                <div class="font-semibold text-[#0f172a]">${escapeHtml(r.caseId)}・${escapeHtml(r.physician)}</div>
+                <div class="text-[10px] text-[#475569]">${escapeHtml(r.dept)}｜${escapeHtml(r.drgCode)} ${escapeHtml(r.drgName.slice(0, 14))}</div>
+              </td>
+              <td class="text-right font-medium">${fmtInt(r.pointsAfter)}</td>
+              <td class="text-right font-medium">${fmtInt(medTotalDisplay)}</td>
+              <td class="text-right">${claimedDisplay}</td>
+              <td class="text-right font-bold text-[#dc2626]">${fmtSignedInt(totalDiffVal)}</td>
+              <td class="text-right">${drgFixedDisplay}</td>
+              <td>
+                <div>實 ${r.actualLos}d ／ 均 ${r.gmlos.toFixed(1)}d</div>
+                <div class="font-semibold" style="color:${losDiff >= state.losThreshold ? '#dc2626' : '#475569'}">${losDiff > 0 ? `超標 +${losDiff.toFixed(1)}d` : `縮短 ${Math.abs(losDiff).toFixed(1)}d`}</div>
+              </td>
+              <td>
+                <div>費用/支付 ${costRatioPct.toFixed(0)}%</div>
+                <div class="text-[10px] text-[#475569]">日均 ${fmtInt(dailyCost)} 點</div>
+              </td>
+              <td class="text-center">${dynamicAlertBadgeHtml(r, true)}</td>
+              <td class="text-[#1e293b]">${escapeHtml(r.profitLossNote)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function openTop10SlideModal() {
+        renderTop10SlideModal();
+        const modal = document.getElementById('top10SlideModalBackdrop');
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      function closeTop10SlideModal() {
+        const modal = document.getElementById('top10SlideModalBackdrop');
+        if (modal) modal.classList.add('hidden');
       }
 
       function renderKpis(list) {
@@ -2598,6 +3771,7 @@
           } else if (f.dept !== 'ALL' && f.dept !== '__MULTI__' && r.dept !== f.dept) {
             return false;
           }
+          if (f.drg !== 'ALL' && r.drgCode !== f.drg) return false;
           if (selPhys.length > 0) {
             if (!selPhys.includes(r.physician)) return false;
           } else if (f.physician !== 'ALL' && f.physician !== '__MULTI__' && r.physician !== f.physician) {
@@ -2606,6 +3780,7 @@
           if (f.ccMcc !== 'ALL' && r.ccMcc !== f.ccMcc) return false;
           if (f.poa !== 'ALL' && r.poaStatus !== f.poa) return false;
           if (f.readmit !== 'ALL' && r.readmit14d !== f.readmit) return false;
+          if (f.alertStatus && f.alertStatus !== 'ALL' && getDynamicAlertInfo(r).code !== f.alertStatus) return false;
           if (q) {
             const hay = `${r.caseId} ${r.drgCode} ${r.drgName} ${r.dept} ${r.physician} ${r.icd} ${r.auditNote} ${r.profitLossNote}`.toLowerCase();
             if (!hay.includes(q)) return false;
@@ -3172,18 +4347,19 @@
           });
         });
 
-        // High-Risk Alerts
-        const alerts = list.filter(r => r.poaStatus !== '完整' || r.readmit14d === '有' || (getLosDiff(r) >= 2 && getNetMargin(r) < 0));
+        // High-Risk Alerts (synced with live What-If dynamic alert thresholds)
+        const alerts = list.filter(r => r.poaStatus !== '完整' || r.readmit14d === '有' || getDynamicAlertInfo(r).code !== 'normal');
         document.getElementById('alertListCount').textContent = `${alerts.length} 件需關注`;
         const alertBody = document.getElementById('qualityAlertBody');
         alertBody.innerHTML = alerts.length ? alerts.map(r => {
           const tags = [];
+          const dynInfo = getDynamicAlertInfo(r);
+          if (dynInfo.code !== 'normal') tags.push(dynamicAlertBadgeHtml(r));
           if (r.poaStatus !== '完整') tags.push(`<span class="badge-warning px-1.5 py-0.5 rounded text-xs">POA ${escapeHtml(r.poaStatus)}</span>`);
           if (r.readmit14d === '有') tags.push(`<span class="badge-error px-1.5 py-0.5 rounded text-xs">14天再住院</span>`);
-          if (getLosDiff(r) >= 2 && getNetMargin(r) < 0) tags.push(`<span class="badge-error px-1.5 py-0.5 rounded text-xs">超長且虧損</span>`);
           const losDiff = getLosDiff(r);
           const audDiff = getAuditDiff(r);
-          const margin = getNetMargin(r);
+          const margin = getTotalDiff(r);
           return `
             <tr class="data-row cursor-pointer" data-open-case="${escapeHtml(r.id)}">
               <td class="py-2.5 px-3">${escapeHtml(r.month)}</td>
@@ -3218,7 +4394,7 @@
             sorted.sort((a, b) => getAuditDiff(b) - getAuditDiff(a));
             break;
           case 'marginAsc':
-            sorted.sort((a, b) => getNetMargin(a) - getNetMargin(b));
+            sorted.sort((a, b) => getTotalDiff(a) - getTotalDiff(b));
             break;
           case 'losDiffDesc':
             sorted.sort((a, b) => getLosDiff(b) - getLosDiff(a));
@@ -3240,7 +4416,7 @@
           const losDiff = getLosDiff(r);
           const cost17 = getCost17Total(r);
           const audDiff = getAuditDiff(r);
-          const margin = getNetMargin(r);
+          const margin = getTotalDiff(r);
           return `
             <tr class="data-row cursor-pointer whitespace-nowrap" data-open-case="${escapeHtml(r.id)}">
               <td class="py-2.5 px-2.5">${escapeHtml(r.month)}</td>
@@ -3254,7 +4430,7 @@
               <td class="py-2.5 px-2.5 text-right font-semibold">${r.rw.toFixed(4)}</td>
               <td class="py-2.5 px-2.5 text-right text-[var(--muted-foreground,#475569)]">${r.gmlos.toFixed(1)}</td>
               <td class="py-2.5 px-2.5 text-right">${r.actualLos}</td>
-              <td class="py-2.5 px-2.5 text-right font-medium" style="color: ${losDiff > 0.5 ? 'var(--error,#dc2626)' : losDiff < 0 ? 'var(--success,#16a34a)' : 'var(--foreground,#0f172a)'}">${fmtSignedDec(losDiff, 1)}</td>
+              <td class="py-2.5 px-2.5 text-right font-medium" style="color: ${losDiff >= state.losThreshold ? 'var(--error,#dc2626)' : losDiff > 0.5 ? 'var(--warning,#d97706)' : losDiff < 0 ? 'var(--success,#16a34a)' : 'var(--foreground,#0f172a)'}">${fmtSignedDec(losDiff, 1)}</td>
               <td class="py-2.5 px-2.5 text-center">${ccMccBadgeHtml(r.ccMcc)}</td>
               <td class="py-2.5 px-2.5 text-center">${poaBadgeHtml(r.poaStatus)}</td>
               <td class="py-2.5 px-2.5 text-center">${readmitBadgeHtml(r.readmit14d)}</td>
@@ -3263,10 +4439,11 @@
               <td class="py-2.5 px-2.5 text-right font-semibold">${fmtInt(r.pointsAfter)}</td>
               <td class="py-2.5 px-2.5 text-right font-semibold" style="color: ${audDiff > 0 ? 'var(--success,#16a34a)' : audDiff < 0 ? 'var(--error,#dc2626)' : 'var(--muted-foreground,#475569)'}">${fmtSignedInt(audDiff)}</td>
               <td class="py-2.5 px-2.5 text-right font-semibold" style="color: ${margin >= 0 ? 'var(--success,#16a34a)' : 'var(--error,#dc2626)'}">${fmtSignedInt(margin)}</td>
+              <td class="py-2.5 px-2.5 text-center">${dynamicAlertBadgeHtml(r)}</td>
               <td class="py-2.5 px-2.5 max-w-[260px] truncate text-[var(--muted-foreground,#475569)]" title="${escapeHtml(r.profitLossNote)}">${escapeHtml(r.profitLossNote)}</td>
             </tr>
           `;
-        }).join('') : `<tr><td colspan="18" class="py-10 text-center text-[var(--muted-foreground,#475569)]">找不到符合篩選條件的個案資料</td></tr>`;
+        }).join('') : `<tr><td colspan="19" class="py-10 text-center text-[var(--muted-foreground,#475569)]">找不到符合篩選條件的個案資料</td></tr>`;
 
         tbody.querySelectorAll('[data-open-case]').forEach(tr => {
           tr.addEventListener('click', () => openCaseDrawer(tr.dataset.openCase));
@@ -5048,7 +6225,7 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
       // 13. EVENT LISTENERS & INITIALIZATION
       // =========================================================================
       function switchTab(tabKey) {
-        const validTabs = ['overview', 'quality', 'cases'];
+        const validTabs = ['overview', 'quality', 'cases', 'powerbi'];
         const target = validTabs.includes(tabKey) ? tabKey : 'overview';
         state.activeTab = target;
         validTabs.forEach(k => {
@@ -5089,6 +6266,14 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
           if (val === '__MULTI__') return;
           setDeptSelection(val === 'ALL' ? [] : [val]);
         });
+        const filterDrgEl = document.getElementById('filterDrg');
+        if (filterDrgEl) {
+          filterDrgEl.addEventListener('change', e => setDrgFilter(e.target.value));
+        }
+        const peerDrgQuickEl = document.getElementById('peerDrgQuickSelect');
+        if (peerDrgQuickEl) {
+          peerDrgQuickEl.addEventListener('change', e => setDrgFilter(e.target.value));
+        }
         document.getElementById('filterPhysician').addEventListener('change', e => {
           const val = e.target.value;
           if (val === '__MULTI__') return;
@@ -5107,22 +6292,150 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
           state.filters.search = e.target.value; state.page = 1; renderAll();
         });
 
+        // Dynamic Alert Threshold What-If Sliders & Quick Filter Pills
+        const losRangeEl = document.getElementById('losThresholdRange');
+        const lossRangeEl = document.getElementById('lossThresholdRange');
+        const syncThresholdUi = () => {
+          const losDisp = document.getElementById('losThresholdDisplay');
+          const lossDisp = document.getElementById('lossThresholdDisplay');
+          if (losRangeEl) losRangeEl.value = String(state.losThreshold);
+          if (lossRangeEl) lossRangeEl.value = String(state.lossThreshold);
+          if (losDisp) losDisp.textContent = `≥ ${state.losThreshold.toFixed(1)} 天`;
+          if (lossDisp) lossDisp.textContent = `≤ -${fmtInt(state.lossThreshold)} 點`;
+        };
+        if (losRangeEl) {
+          losRangeEl.addEventListener('input', e => {
+            state.losThreshold = parseFloat(e.target.value) || 2.0;
+            syncThresholdUi();
+            state.page = 1;
+            renderAll();
+          });
+        }
+        if (lossRangeEl) {
+          lossRangeEl.addEventListener('input', e => {
+            state.lossThreshold = parseInt(e.target.value, 10) || 10000;
+            syncThresholdUi();
+            state.page = 1;
+            renderAll();
+          });
+        }
+        const btnResetThresholds = document.getElementById('btnResetThresholds');
+        if (btnResetThresholds) {
+          btnResetThresholds.addEventListener('click', () => {
+            state.losThreshold = 2.0;
+            state.lossThreshold = 10000;
+            state.filters.alertStatus = 'ALL';
+            syncThresholdUi();
+            state.page = 1;
+            renderAll();
+            showToast('已恢復預設動態警示門檻（超期 ≥ 2.0 天、高額虧損 ≤ -10,000 點）。');
+          });
+        }
+        document.querySelectorAll('#alertFilterPills [data-alert-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.alertFilter;
+            state.filters.alertStatus = state.filters.alertStatus === target ? 'ALL' : target;
+            state.page = 1;
+            renderAll();
+          });
+        });
+
+        // Physician Peer Comparison Chart controls
+        const peerSortEl = document.getElementById('peerSortSelect');
+        if (peerSortEl) {
+          peerSortEl.addEventListener('change', e => {
+            state.peerSort = e.target.value;
+            renderPhysicianPeerChart(getFilteredRecords());
+          });
+        }
+        const chkPeerAvg = document.getElementById('chkPeerAvgLine');
+        if (chkPeerAvg) {
+          chkPeerAvg.addEventListener('change', e => {
+            state.peerShowAvgLine = e.target.checked;
+            renderPhysicianPeerChart(getFilteredRecords());
+          });
+        }
+        const chkPeerDrg = document.getElementById('chkPeerDrgLine');
+        if (chkPeerDrg) {
+          chkPeerDrg.addEventListener('change', e => {
+            state.peerShowDrgLine = e.target.checked;
+            renderPhysicianPeerChart(getFilteredRecords());
+          });
+        }
+
+        // 16:9 Top 10 Presentation Slide Modal & PDF Print
+        const btnOpenTop10 = document.getElementById('btnOpenTop10Slide');
+        if (btnOpenTop10) btnOpenTop10.addEventListener('click', openTop10SlideModal);
+        const btnCloseTop10 = document.getElementById('btnCloseTop10Slide');
+        if (btnCloseTop10) btnCloseTop10.addEventListener('click', closeTop10SlideModal);
+        const top10Backdrop = document.getElementById('top10SlideModalBackdrop');
+        if (top10Backdrop) {
+          top10Backdrop.addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeTop10SlideModal();
+          });
+        }
+        const btnPrintTop10 = document.getElementById('btnPrintTop10Pdf');
+        if (btnPrintTop10) {
+          btnPrintTop10.addEventListener('click', () => {
+            renderTop10SlideModal();
+            document.body.classList.add('printing-top10-slide');
+            const cleanup = () => document.body.classList.remove('printing-top10-slide');
+            window.addEventListener('afterprint', cleanup, { once: true });
+            setTimeout(() => {
+              window.print();
+              setTimeout(cleanup, 800);
+            }, 60);
+          });
+        }
+
+        // One-click Copy Code buttons in Power BI Implementation Guide tab
+        document.querySelectorAll('.btn-copy-code').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const targetEl = document.getElementById(btn.dataset.copyTarget);
+            if (!targetEl) return;
+            const text = targetEl.textContent || '';
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+              } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+              }
+              const origLabel = btn.textContent;
+              btn.textContent = '已複製！';
+              showToast('已複製公式至剪貼簿，可直接貼入 Power BI Desktop！');
+              setTimeout(() => { btn.textContent = origLabel; }, 1800);
+            } catch (_) {
+              showToast('複製失敗，請手動選取程式碼複製。', 'warning');
+            }
+          });
+        });
+
         document.getElementById('btnResetFilters').addEventListener('click', () => {
           state.filters = {
             month: 'ALL',
             dept: 'ALL',
             selectedDepts: [],
+            drg: 'ALL',
             physician: 'ALL',
             selectedPhysicians: [],
             ccMcc: 'ALL',
             poa: 'ALL',
             readmit: 'ALL',
+            alertStatus: 'ALL',
             search: ''
           };
           syncFilterOptions();
           document.getElementById('filterMonth').value = 'ALL';
           document.getElementById('filterMonthMobile').value = 'ALL';
           document.getElementById('filterDept').value = 'ALL';
+          syncDrgDropdown();
           syncPhysicianDropdown();
           document.getElementById('filterPhysician').value = 'ALL';
           document.getElementById('filterCcMcc').value = 'ALL';
@@ -5547,12 +6860,15 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
           state.filters.month = 'ALL';
           state.filters.dept = 'ALL';
           state.filters.selectedDepts = [];
+          state.filters.drg = 'ALL';
           state.filters.physician = 'ALL';
           state.filters.selectedPhysicians = [];
+          state.filters.alertStatus = 'ALL';
           syncFilterOptions();
           document.getElementById('filterMonth').value = 'ALL';
           document.getElementById('filterMonthMobile').value = 'ALL';
           document.getElementById('filterDept').value = 'ALL';
+          syncDrgDropdown();
           syncPhysicianDropdown();
           document.getElementById('filterPhysician').value = 'ALL';
           document.getElementById('importModalBackdrop').classList.add('hidden');
@@ -5566,6 +6882,7 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
           if (e.key === 'Escape') {
             closeCaseDrawer();
             closeCaseFormModal();
+            closeTop10SlideModal();
             document.getElementById('importModalBackdrop').classList.add('hidden');
             if (summaryPickerPanel) summaryPickerPanel.classList.add('hidden');
           }
@@ -5573,8 +6890,10 @@ ${ssList.map(s => `<si><t xml:space="preserve">${xmlEscape(s)}</t></si>`).join('
 
         // Sync charts on live theme switches
         window.addEventListener('themechange', () => {
+          const filtered = getFilteredRecords();
           renderMonthlyTrendChart();
-          renderQuadrantChart(getFilteredRecords());
+          renderQuadrantChart(filtered);
+          renderPhysicianPeerChart(filtered);
         });
       }
 
